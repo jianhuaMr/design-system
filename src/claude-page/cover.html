@@ -1,0 +1,61 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Cover — preview</title>
+<style>
+.cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
+.art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; overflow: hidden; }
+.art svg { display: block; }
+.words { position: absolute; left: var(--s-8); bottom: var(--s-8); max-width: 440px; }
+.name { font-family: var(--font-sans); font-size: 120px; line-height: .92; font-weight: var(--w-bold); color: var(--ink); white-space: nowrap; }
+.tagline { margin-top: var(--s-4); font-size: var(--t-small); line-height: var(--t-small-lh); color: var(--ink-2); }
+.c-accent { fill: var(--accent); }
+.c-ink { fill: var(--inverse); }
+.c-on { fill: var(--success); }
+.c-off { fill: var(--track-off); }
+.c-ground { fill: var(--canvas); }
+.c-knob { fill: var(--knob); }
+.r-slab { rx: var(--r-sheet); }
+.r-pill { rx: calc(var(--s-12) / 2); }
+.r-chip { rx: calc(var(--s-6) / 2); }
+.r-knob { rx: calc(var(--s-8) / 2); }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="art">
+    <svg width="480" height="288" viewBox="0 0 480 288" aria-hidden="true" focusable="false">
+      <!--
+        色块：accent 一整块 456 × 168（唯一的主色，占得最大）；下面一排胶囊，高 s-12：inverse 192、success 96、track-off 120，后者从右边出画。
+        排法：一块浮起的大板带着一排卫星胶囊，四周留 s-6，都不贴边，只有右侧出画；这套系统就是“白底上浮着的胶囊和卡片”。
+        图案：圆角一行（柔和、圆润、大圆角 → 胶囊和圆钮）。大板上挖出 12 个露出底色 canvas 的小胶囊，高 s-6；绿色胶囊里一个 knob 白圆钮，是开关。
+        用到的刻度：间距 s-3、s-6、s-8、s-12 和它们的倍数；圆角 r-sheet，胶囊和圆钮取短边的一半。
+      -->
+      <rect class="c-accent r-slab" x="24" y="24" width="496" height="168"/>
+      <g class="c-ground">
+        <rect class="r-chip" x="48" y="48" width="96" height="24"/>
+        <rect class="r-chip" x="156" y="48" width="48" height="24"/>
+        <rect class="r-chip" x="216" y="48" width="144" height="24"/>
+        <rect class="r-chip" x="372" y="48" width="72" height="24"/>
+        <rect class="r-chip" x="48" y="96" width="48" height="24"/>
+        <rect class="r-chip" x="108" y="96" width="120" height="24"/>
+        <rect class="r-chip" x="240" y="96" width="72" height="24"/>
+        <rect class="r-chip" x="324" y="96" width="96" height="24"/>
+        <rect class="r-chip" x="48" y="144" width="144" height="24"/>
+        <rect class="r-chip" x="204" y="144" width="72" height="24"/>
+        <rect class="r-chip" x="288" y="144" width="48" height="24"/>
+        <rect class="r-chip" x="348" y="144" width="120" height="24"/>
+      </g>
+      <rect class="c-ink r-pill" x="24" y="216" width="192" height="48"/>
+      <rect class="c-on r-pill" x="240" y="216" width="96" height="48"/>
+      <rect class="c-knob r-knob" x="296" y="224" width="32" height="32"/>
+      <rect class="c-off r-pill" x="360" y="216" width="168" height="48"/>
+    </svg>
+  </div>
+  <div class="words">
+    <div class="name">圆润版</div>
+    <div class="tagline">浅色、柔和浮起、圆润。</div>
+  </div>
+</div>
+</body>
+</html>

@@ -11,7 +11,8 @@
 | `setup/cloud-setup.sh` | 云端环境的设置脚本，把同样的一段写进所有云端会话的个人说明 |
 | `src/parts/` | 展示页的源文件，按文件名的数字顺序拼接 |
 | `src/photos/` | 展示页用的真实照片，来源记在 `CREDITS.md` |
-| `tools/` | `build.mjs` 生成展示页，`check.mjs` 自动检查，`test-showcase.cjs` 展示页自测 |
+| `src/claude-page/` | Claude 里“设计系统”页面上手写的三样：总说明、每个组件的说明、封面 |
+| `tools/` | `build.mjs` 生成展示页，`check.mjs` 自动检查，`test-showcase.cjs` 展示页自测，`claude-page.cjs` 生成 Claude 页面要用的文件 |
 | `preview/` | `README.md` 里用的三张预览截图 |
 
 ## 说话和写字
@@ -53,6 +54,34 @@
 1. `setup/CLAUDE-snippet.md` 和 `setup/cloud-setup.sh` 里的那一段要一字不差，两处一起改。每行不超过 200 字节。
 2. 运行 `node tools/check.mjs`，它会核对这两处。
 3. 云端环境里存着的是脚本的副本，不会自己更新。改完后把 `setup/cloud-setup.sh` 的全文重新提交给云端环境，仓库主人点同意后，新开的会话才用上新的。
+
+## 同步 Claude 里的“设计系统”页面
+
+这套系统在 Claude 里另外登记了一个“设计系统”页面，名字也叫“圆润版”。页面上的内容全部从这个仓库生成，仓库是唯一的出处。在页面上直接改的东西不会回到仓库，下次同步会被盖掉。要改设计，先在仓库里改，再同步。
+
+改了 `DESIGN.md`、`REVIEW.md`、`src/parts/`、`src/photos/`、`src/claude-page/` 里的任何一样之后，按下面的顺序同步：
+
+1. 先提交，页面上记下的版本号才对得上。
+2. 找到那个页面：在 Claude 的作品里按类型“Design System”找名字叫“圆润版”的那个。找不到就问仓库主人，不要另建一个。
+3. 把页面上的 `project/design-system.json` 读下来，存成仓库外面的一个文件。
+4. 图标或照片有增减时，先运行一遍生成工具，把 `dist/claude-page/uploads/` 里新增的文件传到页面上，再把得到的编号按原有格式补进上一步那个文件。
+5. 运行生成工具：
+
+   ```bash
+   node tools/claude-page.cjs --blobs 上一步存下的文件
+   ```
+
+6. 打开 `dist/claude-page/local/shots/` 里的图，浅色、深色都看一遍。
+7. 把 `dist/claude-page/project/` 里的文件发到页面上，路径照原样。`project/design-system.json` 最后发：在刚读下来的那一份上只改 `lastChange` 和确实变了的项，其余原样保留。
+8. 页面上已经有 `tokens.css` 和 `api/tokens.md` 的话（有人在页面上保存过就会有），按页面自带的说明把它们改成和 `tokens.json` 一致，一起发。除此之外不要往页面上写 `tokens.css`、`api/`、`manifest.json`，那是页面自己生成的。
+9. 发完用页面的模拟器看一眼，浅色、深色各一遍。
+
+另外几条：
+
+- 页面的网址和图片的编号不写进这个仓库。
+- 页面上的组件预览是静态的，是从 `showcase.html` 里原样抄下来的样子，没有交互脚本。
+- 新增组件时，在 `src/claude-page/components.md` 里加一段说明。要先点开才看得到的组件，在 `tools/claude-page-previews.cjs` 的 `RECIPES` 里写明怎么抄。
+- 生成工具要用 Playwright 和它带的 Chromium。没有的话只能运行 `node tools/claude-page.cjs --no-previews` 生成其余部分，并说明预览没有更新。
 
 ## 展示页
 

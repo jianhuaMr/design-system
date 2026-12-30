@@ -268,7 +268,7 @@
 .drop-zone b { font-weight: var(--w-bold); }
 .drop-zone span { font-size: var(--t-small); line-height: var(--t-small-lh); color: var(--ink-2); }
 .icon-tile { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--r-item); background: var(--fill); color: var(--ink-on-fill); font-size: var(--icon-lg); }
-.drop-zone .icon-tile { margin-bottom: var(--s-2); }
+.drop-zone .icon-tile { margin-bottom: var(--s-2); font-size: var(--icon-lg); }   /* 字号要再写一遍：上一条 .drop-zone span 会把它压小 */
 .drop.is-over .drop-zone { background: var(--accent-tint); }
 .drop.is-over .drop-zone::before { border-color: var(--accent-ink); }
 .drop input:focus-visible + .drop-zone { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
