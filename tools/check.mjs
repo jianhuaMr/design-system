@@ -57,6 +57,8 @@ function hue({ r, g, b }) {
 // 紫色系（含 Tailwind 的 indigo、violet、purple、fuchsia）
 const isPurple = c => { const { h, sl, l } = hue(c); return c.a > 0.3 && h >= 235 && h <= 320 && sl >= 0.35 && l >= 0.2 && l <= 0.9; };
 // 霓虹：又亮又饱和的绿、青、品红
+// 类别色第 6 种是紫，只许出现在令牌块里这几个名字下（DESIGN.md 第 2.5 节）；类别图标块的底是同色过渡
+const PURPLE_OK = /^--(?:cat|tint)-6(?:-(?:face|soft|ink))?$/, FACE = /^--cat-[1-6]-face$/;
 const isNeon = c => { const { h, sv, v } = hue(c); return c.a > 0.3 && sv >= 0.85 && v >= 0.95 && ((h >= 75 && h <= 200) || (h >= 280 && h <= 335)); };
 
 /* ============================== 读 CSS ============================== */
@@ -192,7 +194,7 @@ function checkDesign(md, extraDocs = []) {
 
   // 令牌块里的颜色本身不能犯禁
   for (const r of t.rules) for (const d of r.decls) for (const lit of colorLiterals(d.value)) {
-    if (isPurple(lit.color)) errors.push(`[A1] 令牌块里的 ${d.prop} 是紫色（${lit.text}）`);
+    if (isPurple(lit.color) && !PURPLE_OK.test(d.prop)) errors.push(`[A1] 令牌块里的 ${d.prop} 是紫色（${lit.text}）`);
     else if (isNeon(lit.color)) errors.push(`[A1] 令牌块里的 ${d.prop} 是霓虹色（${lit.text}）`);
   }
   return { errors, notes, tokens: t, block: m[0] };
@@ -235,7 +237,7 @@ function checkDecl(d, rule, add, st) {
 
   // 颜色
   for (const lit of colorLiterals(value)) {
-    if (isPurple(lit.color)) add('A1', 'error', d.offset, `紫色 ${lit.text}：改用令牌里的颜色`);
+    if (isPurple(lit.color)) { if (!(d.inTokens && PURPLE_OK.test(prop))) add('A1', 'error', d.offset, `紫色 ${lit.text}：改用令牌里的颜色`); }
     else if (isNeon(lit.color)) add('A1', 'error', d.offset, `霓虹色 ${lit.text}：改用令牌里的颜色`);
     if (d.inTokens) continue;
     if (isMask && /^#(000|fff|000000|ffffff)$/i.test(lit.text)) continue;
@@ -254,7 +256,7 @@ function checkDecl(d, rule, add, st) {
     if (isMask) continue;
     const colors = new Set(g.stops.map(s => s.color).filter(c => c && c !== 'transparent'));
     const hardSplit = g.stops.length === 2 && g.stops[0].pos && g.stops[0].pos === g.stops[1].pos;
-    if (colors.size >= 2 && !hardSplit) add('A2', 'error', d.offset, '两种以上颜色的渐变：换成纯色');
+    if (colors.size >= 2 && !hardSplit && !(d.inTokens && FACE.test(prop))) add('A2', 'error', d.offset, '两种以上颜色的渐变：换成纯色');
     if (/(?<![\d.])[12]px\b/.test(g.body)) st.thinGradient = d.offset;
   }
   if (/^(-webkit-)?background-clip$/.test(prop) && /\btext\b/.test(low)) add('A2', 'error', d.offset, '渐变文字：换成纯色文字');
@@ -510,6 +512,8 @@ const BAD = [
   ['A1', 'a.jsx', 'const A = () => <div className="bg-purple-500 p-4">内容</div>;'],
   ['A2', 'a.css', '.a { background: linear-gradient(135deg, var(--accent), var(--tint-2)); }'],
   ['A2', 'a.css', '.a { -webkit-background-clip: text; }'],
+  ['A1', 'a.css', '.a { --cat-6: #7443E0; }'],
+  ['A2', 'a.css', '.a { --cat-1-face: linear-gradient(180deg, var(--accent), var(--tint-2)); }'],
   ['A2', 'a.jsx', 'const A = () => <div className="bg-gradient-to-r p-4">内容</div>;'],
   ['A3', 'a.css', '.a { text-shadow: 0 0 12px var(--accent); }'],
   ['A4', 'a.css', '.card { backdrop-filter: blur(12px); }'],

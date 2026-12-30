@@ -19,6 +19,7 @@
 .avatar[data-tint="3"] { background: var(--tint-3); color: var(--tint-3-ink); }
 .avatar[data-tint="4"] { background: var(--tint-4); color: var(--tint-4-ink); }
 .avatar[data-tint="5"] { background: var(--tint-5); color: var(--tint-5-ink); }
+.avatar[data-tint="6"] { background: var(--tint-6); color: var(--tint-6-ink); }
 .avatars { display: inline-flex; align-items: center; padding-left: var(--s-2); }
 .avatars .avatar { margin-left: calc(var(--s-2) * -1); box-shadow: 0 0 0 2px var(--ring-bg, var(--canvas)); }
 .avatars-more { margin-left: var(--s-2); font-size: var(--t-small); font-weight: var(--w-bold); color: var(--ink-2); font-variant-numeric: tabular-nums; }
@@ -166,3 +167,19 @@
 .dots { display: flex; justify-content: center; align-items: center; gap: 6px; height: 28px; }
 .dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--ink-3); transition: width var(--dur-control) var(--spring-control), background-color var(--dur-fast) linear; } /* lint-ignore：当前圆点拉长成短条，属于小形变，允许动宽度（DESIGN.md 第 7 节规则 1） */
 .dots i.is-on { width: 18px; background: var(--ink); }
+
+/* —— 类别色：图标块、分区底、圆点 —— */
+[data-cat="1"] { --cat: var(--cat-1); --cat-soft: var(--cat-1-soft); --cat-ink: var(--tint-1-ink); --cat-face: var(--cat-1-face); }
+[data-cat="2"] { --cat: var(--cat-2); --cat-soft: var(--cat-2-soft); --cat-ink: var(--tint-2-ink); --cat-face: var(--cat-2-face); }
+[data-cat="3"] { --cat: var(--cat-3); --cat-soft: var(--cat-3-soft); --cat-ink: var(--tint-3-ink); --cat-face: var(--cat-3-face); }
+[data-cat="4"] { --cat: var(--cat-4); --cat-soft: var(--cat-4-soft); --cat-ink: var(--tint-4-ink); --cat-face: var(--cat-4-face); }
+[data-cat="5"] { --cat: var(--cat-5); --cat-soft: var(--cat-5-soft); --cat-ink: var(--tint-5-ink); --cat-face: var(--cat-5-face); }
+[data-cat="6"] { --cat: var(--cat-6); --cat-soft: var(--cat-6-soft); --cat-ink: var(--tint-6-ink); --cat-face: var(--cat-6-face); }
+.cat-tile { display: grid; place-items: center; flex: none; width: var(--tile-md); height: var(--tile-md); border-radius: var(--r-cat); background: var(--cat-face); color: var(--knob); font-size: var(--icon-lg); }
+.cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--s-3); width: 100%; }
+.cat-zone { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-3) var(--s-2) var(--s-2); border-radius: var(--r-menu); background: var(--cat-soft); }
+.cat-head { display: flex; align-items: center; gap: var(--s-2); padding: 0 var(--s-1); font-weight: var(--w-bold); }
+.cat-head i { margin-left: auto; font-style: normal; color: var(--cat-ink); }
+.cat-row { display: flex; align-items: center; justify-content: space-between; min-height: var(--h-lg); padding: 0 var(--s-3); border-radius: var(--r-item); background: var(--surface); font-size: var(--t-small); }
+.cat-dots { display: flex; gap: var(--s-1); }
+.cat-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--cat); }

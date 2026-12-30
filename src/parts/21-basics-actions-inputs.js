@@ -39,6 +39,14 @@ const PAIRS = [
   ['--knob', '--track-off', '开关（关）', '圆钮和灰色轨道。图形只要求 3:1', 3, 'dot'],
   ['--edge', '--surface', '勾选框边线', '没选中时的圆圈。图形只要求 3:1', 3, 'ring']
 ];
+/* 类别色：图标块、分区底、圆点。[编号, 名字, 图标, 圆点数] */
+[[1, '玫红', 'calendar', 5], [2, '蓝', 'folder', 3], [3, '绿', 'chart', 4], [4, '橙', 'upload', 2], [5, '青', 'sliders', 5], [6, '紫', 'bell', 3]].forEach(([n, name, ic, dots]) => {
+  const zone = el('div', 'cat-zone'), head = el('div', 'cat-head'), tile = el('span', 'cat-tile'), row = el('div', 'cat-row'), box = el('span', 'cat-dots');
+  zone.dataset.cat = n; tile.appendChild(icon(ic)); head.appendChild(tile); head.appendChild(el('span', null, name)); head.appendChild(el('i', 'num', String(n)));
+  for (let k = 0; k < dots; k++) box.appendChild(el('i'));
+  box.setAttribute('aria-hidden', 'true'); row.appendChild(el('span', null, '示例')); row.appendChild(box);
+  zone.appendChild(head); zone.appendChild(row); $('#cats').appendChild(zone);
+});
 function refreshColors() {
   const sw = $('#swatches'); sw.textContent = '';
   SWATCHES.forEach(([token, name]) => {

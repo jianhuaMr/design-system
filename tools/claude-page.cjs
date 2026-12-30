@@ -119,6 +119,7 @@ const EXTRA = {
 };
 const useOf = (name, comment) => {
   let u = usage[name] || EXTRA[name] || comment || '';
+  if (/^cat-\d-face$/.test(name)) u = '类别图标块的底，上面放白色图标，旁边必须有名字';
   if (!u && /^tint-\d(-ink)?$/.test(name)) u = zhName[name] + '。成对使用：底色配它自己的字色，只用来区分类别或人';
   if (!u) fail(`令牌 --${name} 没有写用途：在 DESIGN.md 的表格里、令牌块的注释里，或者 tools/claude-page.cjs 的 EXTRA 里补上。`);
   if (zhName[name] && !u.startsWith(zhName[name])) u = zhName[name] + '：' + u;

@@ -60,6 +60,17 @@
 
   /* —— 两种主题里都是白色的东西 —— */
   --knob: #FFFFFF;           /* 开关、滑块上的圆钮 */
+
+  /* —— 类别图标块的大小和圆角 —— */
+  --tile-sm: 26px; --tile-md: 34px; --tile-lg: 46px; --r-cat: 28%;
+
+  /* —— 类别图标块的底：同一个颜色由浅到深，两种主题相同。上面放白色图标 —— */
+  --cat-1-face: linear-gradient(180deg, #FF6F91, #E42D62);
+  --cat-2-face: linear-gradient(180deg, #5B9BFF, #2563EB);
+  --cat-3-face: linear-gradient(180deg, #3FCF7F, #12994B);
+  --cat-4-face: linear-gradient(180deg, #FFA04A, #F0640A);
+  --cat-5-face: linear-gradient(180deg, #35C9D6, #0B8F9F);
+  --cat-6-face: linear-gradient(180deg, #A884FF, #7443E0);
 }
 
 /* 浅色（默认）。写成 [data-theme] 是为了能给页面里的某一块单独指定主题 */
@@ -107,12 +118,13 @@
   --danger: #E0242F;  --danger-hover: #C81E28;  --on-danger: #FFFFFF;
   --danger-ink: #D70015;  --danger-tint: #FDE8EA;
 
-  /* —— 头像与小图标的底色 —— */
-  --tint-1: #FDE7EC;  --tint-1-ink: #B4233C;
-  --tint-2: #E5F0FD;  --tint-2-ink: #1A5FB4;
-  --tint-3: #E6F7EA;  --tint-3-ink: #1D7A3A;
-  --tint-4: #FFF1DC;  --tint-4-ink: #8A5300;
-  --tint-5: #E0F5F3;  --tint-5-ink: #0F6E66;
+  /* —— 类别色（1 玫红 2 蓝 3 绿 4 橙 5 青 6 紫）：cat 图形，soft 分区底，tint 小块底，ink 字 —— */
+  --cat-1: #E42D62;  --cat-1-soft: #FFF0F4;  --tint-1: #FDE7EC;  --tint-1-ink: #B4233C;
+  --cat-2: #2563EB;  --cat-2-soft: #EDF4FF;  --tint-2: #E5F0FD;  --tint-2-ink: #1A5FB4;
+  --cat-3: #12994B;  --cat-3-soft: #EBF9F1;  --tint-3: #E6F7EA;  --tint-3-ink: #1D7A3A;
+  --cat-4: #F0640A;  --cat-4-soft: #FFF4EA;  --tint-4: #FFEFE0;  --tint-4-ink: #A84300;
+  --cat-5: #0B8F9F;  --cat-5-soft: #E8F8FA;  --tint-5: #E0F5F3;  --tint-5-ink: #0F6E66;
+  --cat-6: #7443E0;  --cat-6-soft: #F4F0FF;  --tint-6: #EEE8FD;  --tint-6-ink: #5F33C4;
 
   /* —— 图表（顺序固定，不循环，不加第 7 色） —— */
   --chart-1: #0071E3; --chart-2: #F47230; --chart-3: #00B894;
@@ -177,11 +189,12 @@
     --success-ink: #5ED37A;  --success-tint: #1E3A29;
     --warning-ink: #FFC14D;  --warning-tint: #45351A;
     --danger-ink: #FF7B74;  --danger-tint: #4A1F23;
-    --tint-1: #4A1F2A;  --tint-1-ink: #FF9DAF;
-    --tint-2: #17304B;  --tint-2-ink: #7DBBFF;
-    --tint-3: #1E3A29;  --tint-3-ink: #6FDB89;
-    --tint-4: #45351A;  --tint-4-ink: #FFC14D;
-    --tint-5: #143A37;  --tint-5-ink: #5FD4C8;
+    --cat-1: #FF6F91;  --cat-1-soft: #2E2226;  --tint-1: #4A1F2A;  --tint-1-ink: #FF9DAF;
+    --cat-2: #5B9BFF;  --cat-2-soft: #1E2836;  --tint-2: #17304B;  --tint-2-ink: #7DBBFF;
+    --cat-3: #3FCF7F;  --cat-3-soft: #1E2D25;  --tint-3: #1E3A29;  --tint-3-ink: #6FDB89;
+    --cat-4: #FFA04A;  --cat-4-soft: #33291F;  --tint-4: #4A301C;  --tint-4-ink: #FFB27A;
+    --cat-5: #35C9D6;  --cat-5-soft: #1C2D30;  --tint-5: #143A37;  --tint-5-ink: #5FD4C8;
+    --cat-6: #A884FF;  --cat-6-soft: #292538;  --tint-6: #33284F;  --tint-6-ink: #C9B3FF;
     --chart-1: #338CED; --chart-2: #E76624; --chart-3: #00A888;
     --chart-4: #D28E05; --chart-5: #E24D8B; --chart-6: #0AAC23;
     --chart-grid: #3F3F42;  --chart-axis: #5E5E63;
@@ -227,11 +240,12 @@
   --success-ink: #5ED37A;  --success-tint: #1E3A29;
   --warning-ink: #FFC14D;  --warning-tint: #45351A;
   --danger-ink: #FF7B74;  --danger-tint: #4A1F23;
-  --tint-1: #4A1F2A;  --tint-1-ink: #FF9DAF;
-  --tint-2: #17304B;  --tint-2-ink: #7DBBFF;
-  --tint-3: #1E3A29;  --tint-3-ink: #6FDB89;
-  --tint-4: #45351A;  --tint-4-ink: #FFC14D;
-  --tint-5: #143A37;  --tint-5-ink: #5FD4C8;
+  --cat-1: #FF6F91;  --cat-1-soft: #2E2226;  --tint-1: #4A1F2A;  --tint-1-ink: #FF9DAF;
+  --cat-2: #5B9BFF;  --cat-2-soft: #1E2836;  --tint-2: #17304B;  --tint-2-ink: #7DBBFF;
+  --cat-3: #3FCF7F;  --cat-3-soft: #1E2D25;  --tint-3: #1E3A29;  --tint-3-ink: #6FDB89;
+  --cat-4: #FFA04A;  --cat-4-soft: #33291F;  --tint-4: #4A301C;  --tint-4-ink: #FFB27A;
+  --cat-5: #35C9D6;  --cat-5-soft: #1C2D30;  --tint-5: #143A37;  --tint-5-ink: #5FD4C8;
+  --cat-6: #A884FF;  --cat-6-soft: #292538;  --tint-6: #33284F;  --tint-6-ink: #C9B3FF;
   --chart-1: #338CED; --chart-2: #E76624; --chart-3: #00A888;
   --chart-4: #D28E05; --chart-5: #E24D8B; --chart-6: #0AAC23;
   --chart-grid: #3F3F42;  --chart-axis: #5E5E63;
@@ -752,6 +766,7 @@ kbd, .kbd {
 .avatar[data-tint="3"] { background: var(--tint-3); color: var(--tint-3-ink); }
 .avatar[data-tint="4"] { background: var(--tint-4); color: var(--tint-4-ink); }
 .avatar[data-tint="5"] { background: var(--tint-5); color: var(--tint-5-ink); }
+.avatar[data-tint="6"] { background: var(--tint-6); color: var(--tint-6-ink); }
 .avatars { display: inline-flex; align-items: center; padding-left: var(--s-2); }
 .avatars .avatar { margin-left: calc(var(--s-2) * -1); box-shadow: 0 0 0 2px var(--ring-bg, var(--canvas)); }
 .avatars-more { margin-left: var(--s-2); font-size: var(--t-small); font-weight: var(--w-bold); color: var(--ink-2); font-variant-numeric: tabular-nums; }
@@ -899,6 +914,22 @@ kbd, .kbd {
 .dots { display: flex; justify-content: center; align-items: center; gap: 6px; height: 28px; }
 .dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--ink-3); transition: width var(--dur-control) var(--spring-control), background-color var(--dur-fast) linear; } /* lint-ignore：当前圆点拉长成短条，属于小形变，允许动宽度（DESIGN.md 第 7 节规则 1） */
 .dots i.is-on { width: 18px; background: var(--ink); }
+
+/* —— 类别色：图标块、分区底、圆点 —— */
+[data-cat="1"] { --cat: var(--cat-1); --cat-soft: var(--cat-1-soft); --cat-ink: var(--tint-1-ink); --cat-face: var(--cat-1-face); }
+[data-cat="2"] { --cat: var(--cat-2); --cat-soft: var(--cat-2-soft); --cat-ink: var(--tint-2-ink); --cat-face: var(--cat-2-face); }
+[data-cat="3"] { --cat: var(--cat-3); --cat-soft: var(--cat-3-soft); --cat-ink: var(--tint-3-ink); --cat-face: var(--cat-3-face); }
+[data-cat="4"] { --cat: var(--cat-4); --cat-soft: var(--cat-4-soft); --cat-ink: var(--tint-4-ink); --cat-face: var(--cat-4-face); }
+[data-cat="5"] { --cat: var(--cat-5); --cat-soft: var(--cat-5-soft); --cat-ink: var(--tint-5-ink); --cat-face: var(--cat-5-face); }
+[data-cat="6"] { --cat: var(--cat-6); --cat-soft: var(--cat-6-soft); --cat-ink: var(--tint-6-ink); --cat-face: var(--cat-6-face); }
+.cat-tile { display: grid; place-items: center; flex: none; width: var(--tile-md); height: var(--tile-md); border-radius: var(--r-cat); background: var(--cat-face); color: var(--knob); font-size: var(--icon-lg); }
+.cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--s-3); width: 100%; }
+.cat-zone { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-3) var(--s-2) var(--s-2); border-radius: var(--r-menu); background: var(--cat-soft); }
+.cat-head { display: flex; align-items: center; gap: var(--s-2); padding: 0 var(--s-1); font-weight: var(--w-bold); }
+.cat-head i { margin-left: auto; font-style: normal; color: var(--cat-ink); }
+.cat-row { display: flex; align-items: center; justify-content: space-between; min-height: var(--h-lg); padding: 0 var(--s-3); border-radius: var(--r-item); background: var(--surface); font-size: var(--t-small); }
+.cat-dots { display: flex; gap: var(--s-1); }
+.cat-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--cat); }
 
 /* ============================================================
    组件 · 导航
@@ -1292,7 +1323,7 @@ dialog.is-open > .modal, dialog.is-open > .sheet, dialog.is-open > .lightbox, di
 
 <header class="topbar">
   <div class="topbar-inner glass">
-    <div class="brand"><b>设计系统</b><span>圆润版 1.0</span></div>
+    <div class="brand"><b>设计系统</b><span>圆润版 1.1</span></div>
     <button class="iconbtn iconbtn-md iconbtn-plain settings-toggle" id="settingsToggle" type="button" aria-label="显示设置" aria-expanded="false" aria-controls="settings"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></button>
     <div class="settings" id="settings">
       <div class="settings-row">
@@ -1330,7 +1361,7 @@ dialog.is-open > .modal, dialog.is-open > .sheet, dialog.is-open > .lightbox, di
   <p class="lede">这一页把 DESIGN.md 里的规定实际画了出来。每个组件都能点；右上角可以切换深色、减弱动效，或者把内容换成最坏情况，看它会不会坏。</p>
   <ul class="intro-facts">
     <li><b>方向</b>　浅色、柔和浮起、圆润</li>
-    <li><b>主色</b>　只有一种蓝</li>
+    <li><b>颜色</b>　操作用一种蓝，类别各有一色</li>
     <li><b>字体</b>　系统自带，不另外下载</li>
     <li><b>更新</b>　<span class="num">2026-12-30</span></li>
   </ul>
@@ -1354,6 +1385,11 @@ dialog.is-open > .modal, dialog.is-open > .sheet, dialog.is-open > .lightbox, di
         </table>
       </div>
     </div>
+  </div>
+
+  <div class="spec wide">
+    <div class="spec-info"><h3>类别色</h3><p>内容分成固定的几类时，每类一种颜色，全站不换。用在图标块、分区底和图表上；按钮、正文、状态不用。图标块旁边一定有名字。</p></div>
+    <div class="spec-demo col"><div class="cats" id="cats"></div></div>
   </div>
 
   <div class="spec">
@@ -1699,7 +1735,7 @@ dialog.is-open > .modal, dialog.is-open > .sheet, dialog.is-open > .lightbox, di
   </header>
 
   <div class="spec">
-    <div class="spec-info"><h3>头像组</h3><p>最多露出 5 个，其余折成数字。底色从 5 种浅色里固定分配，不用渐变。</p></div>
+    <div class="spec-info"><h3>头像组</h3><p>最多露出 5 个，其余折成数字。底色从 6 种浅色里固定分配，不用渐变。</p></div>
     <div class="spec-demo">
       <span class="avatars" role="img" aria-label="林夏、周予安、韩知宇、沈青禾、许嘉木，另有 2 人" id="avatars">
         <i class="avatar" data-tint="1">林</i><i class="avatar" data-tint="2">周</i><i class="avatar" data-tint="3">韩</i><i class="avatar" data-tint="4">沈</i><i class="avatar" data-tint="5">许</i><span class="avatars-more" data-stress="+1,284">+2</span>
@@ -2054,7 +2090,7 @@ dialog.is-open > .modal, dialog.is-open > .sheet, dialog.is-open > .lightbox, di
       <div class="vs">
         <h3>颜色</h3>
         <!-- lint-ignore-start：反面教材，故意违规 --><figure><div class="mock bad-neon" aria-hidden="true"><b>AI 驱动的未来</b><span class="mock-btn">立即体验</span></div><figcaption class="no"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span><b>不要</b>　紫粉渐变、霓虹发光、赛博朋克</span></figcaption></figure><!-- lint-ignore-end -->
-        <figure><div class="mock mock-ok" aria-hidden="true"><b>本周有 3 个任务到期</b><span style="color:var(--ink-2)">最早的一个是明天上午。</span><span class="mock-btn">查看任务</span></div><figcaption class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>要</b>　近白底、深色字、只有一处蓝</span></figcaption></figure>
+        <figure><div class="mock mock-ok" aria-hidden="true"><b>本周有 3 个任务到期</b><span style="color:var(--ink-2)">最早的一个是明天上午。</span><span class="mock-btn">查看任务</span></div><figcaption class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>要</b>　近白底、深色字、按钮只用一种蓝</span></figcaption></figure>
       </div>
       <div class="vs">
         <h3>版式</h3>
@@ -2382,6 +2418,14 @@ const PAIRS = [
   ['--knob', '--track-off', '开关（关）', '圆钮和灰色轨道。图形只要求 3:1', 3, 'dot'],
   ['--edge', '--surface', '勾选框边线', '没选中时的圆圈。图形只要求 3:1', 3, 'ring']
 ];
+/* 类别色：图标块、分区底、圆点。[编号, 名字, 图标, 圆点数] */
+[[1, '玫红', 'calendar', 5], [2, '蓝', 'folder', 3], [3, '绿', 'chart', 4], [4, '橙', 'upload', 2], [5, '青', 'sliders', 5], [6, '紫', 'bell', 3]].forEach(([n, name, ic, dots]) => {
+  const zone = el('div', 'cat-zone'), head = el('div', 'cat-head'), tile = el('span', 'cat-tile'), row = el('div', 'cat-row'), box = el('span', 'cat-dots');
+  zone.dataset.cat = n; tile.appendChild(icon(ic)); head.appendChild(tile); head.appendChild(el('span', null, name)); head.appendChild(el('i', 'num', String(n)));
+  for (let k = 0; k < dots; k++) box.appendChild(el('i'));
+  box.setAttribute('aria-hidden', 'true'); row.appendChild(el('span', null, '示例')); row.appendChild(box);
+  zone.appendChild(head); zone.appendChild(row); $('#cats').appendChild(zone);
+});
 function refreshColors() {
   const sw = $('#swatches'); sw.textContent = '';
   SWATCHES.forEach(([token, name]) => {
