@@ -26,6 +26,7 @@
 | `DESIGN.md` | 规定本身：颜色、字体、间距、圆角、阴影、动效、组件、布局、禁止清单 | Claude 每次做界面前读 |
 | `REVIEW.md` | 交付前自查清单，共四步 | Claude 每次交付前用 |
 | `setup/CLAUDE-snippet.md` | 让 Claude 自动按这套做的那一小段设置 | 接进项目时用一次 |
+| `setup/cloud-setup.sh` | 让所有云端会话都自动带上那一小段的设置脚本 | 接进云端环境时用一次 |
 | `CLAUDE.md` | 在这个仓库里干活的规矩 | Claude |
 | `tools/` | 三个小工具：生成展示页、自动检查、展示页自测 | Claude |
 | `src/` | 展示页的源文件和 7 张照片 | Claude |
@@ -35,7 +36,15 @@
 
 最省事的办法：在你的项目里对 Claude 说一句“把设计系统接进这个项目”，并把这个仓库的地址给它：https://github.com/jianhuaMr/design-system。它会照 `setup/CLAUDE-snippet.md` 去做。
 
-原理是：Claude 每次开工会自动读项目里的 `CLAUDE.md`。把一小段话贴进去，告诉它“做界面前先读 `DESIGN.md`，做完按 `REVIEW.md` 自查”，它就会照做。那一段话和三种贴法都在 `setup/CLAUDE-snippet.md` 里。
+原理是：Claude 每次开工会自动读 `CLAUDE.md`。把一小段话放进去，告诉它“做界面前先读 `DESIGN.md`，做完按 `REVIEW.md` 自查”，它就会照做。有三个地方可以放：
+
+| 放在哪里 | 对谁生效 |
+|---|---|
+| 某个项目的 `CLAUDE.md` | 在这个项目里开的每个会话 |
+| 云端环境的设置脚本（`setup/cloud-setup.sh`） | 用这个环境开的所有云端会话，不分项目 |
+| 自己电脑上的 `~/.claude/CLAUDE.md` | 这台电脑上的所有项目 |
+
+那一段话和每种放法的细节都在 `setup/CLAUDE-snippet.md` 里。
 
 ## 想改的时候
 
@@ -58,7 +67,7 @@
 node tools/build.mjs
 ```
 
-自动检查这个仓库：令牌有没有走样、对比度够不够、展示页有没有犯禁。
+自动检查这个仓库：令牌有没有走样、对比度够不够、展示页有没有犯禁、接入用的那一段两处是不是一样。
 
 ```bash
 node tools/check.mjs

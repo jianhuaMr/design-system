@@ -8,6 +8,7 @@
 | `showcase.html` | 实物展示页。由工具生成，不手改 |
 | `REVIEW.md` | 交付前自查清单 |
 | `setup/CLAUDE-snippet.md` | 贴进别的项目的 `CLAUDE.md` 的那一段 |
+| `setup/cloud-setup.sh` | 云端环境的设置脚本，把同样的一段写进所有云端会话的个人说明 |
 | `src/parts/` | 展示页的源文件，按文件名的数字顺序拼接 |
 | `src/photos/` | 展示页用的真实照片，来源记在 `CREDITS.md` |
 | `tools/` | `build.mjs` 生成展示页，`check.mjs` 自动检查，`test-showcase.cjs` 展示页自测 |
@@ -46,6 +47,12 @@
 10. 长相变了的话，重拍 `preview/` 里的三张截图。拍玻璃时浏览器要开显卡合成，原因见 `DESIGN.md` 附录 A 第 20 条。
 
 自测需要 Playwright 和它带的 Chromium。没有的话，说明没法跑，不要假装跑过。
+
+## 改“要贴的那一段”时
+
+1. `setup/CLAUDE-snippet.md` 和 `setup/cloud-setup.sh` 里的那一段要一字不差，两处一起改。每行不超过 200 字节。
+2. 运行 `node tools/check.mjs`，它会核对这两处。
+3. 云端环境里存着的是脚本的副本，不会自己更新。改完后把 `setup/cloud-setup.sh` 的全文重新提交给云端环境，仓库主人点同意后，新开的会话才用上新的。
 
 ## 展示页
 

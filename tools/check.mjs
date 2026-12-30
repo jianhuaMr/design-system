@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 设计系统的自动检查。不需要安装任何东西，有 Node 就能跑。
 //
-//   node tools/check.mjs                   检查这个仓库自己：令牌、对比度、展示页
+//   node tools/check.mjs                   检查这个仓库自己：令牌、对比度、展示页、接入用的那一段
 //   node tools/check.mjs <文件或文件夹>…    检查别的项目里的界面文件（html、css、jsx、tsx、vue 等）
 //   node tools/check.mjs --selftest        检查这个工具自己还灵不灵
 //   node tools/check.mjs --design <路径>   指定 DESIGN.md 的位置（默认自己找）
@@ -11,7 +11,7 @@
 // “这一屏有没有重心”“文案是不是人话”这类判断，仍然要按 REVIEW.md 人工看。
 //
 // 方括号里的编号（如 [A1]）对应 DESIGN.md 第 10 节的反模式编号。
-// [底线] 是无障碍这类硬性要求，[令牌] 是数值走样。
+// [底线] 是无障碍这类硬性要求，[令牌] 是数值走样，[接入] 是贴进 CLAUDE.md 的那一段两处不一致。
 //
 // 故意保留的例外：在那一行写上 lint-ignore 和原因；一整段用 lint-ignore-start 和
 // lint-ignore-end 包起来（CSS 里写在 /* */ 注释中，HTML 里写在 <!-- --> 注释中）。
@@ -587,6 +587,22 @@ export const B = ({ box, input }: P) => <div ref={box} onClick={() => input.curr
   ['b.html', '<!doctype html><html lang="zh-CN"><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>成员 | 设计系统</title></head><body><p>正文</p></body></html>'],
 ];
 
+/* ============================== 接入用的那一段 ============================== */
+
+// setup/cloud-setup.sh 里写进个人说明的那一段，必须和 setup/CLAUDE-snippet.md 里“要贴的那一段”一字不差。
+// 脚本由 Claude 提交给云端环境，那边每行最多收 200 字节，总共最多 100 行。
+const BLOCK_RE = /<!-- 设计系统：开始 -->[\s\S]*?<!-- 设计系统：结束 -->/;
+function checkSetup(snippet, script) {
+  const errors = [], a = snippet.match(BLOCK_RE), b = script.match(BLOCK_RE), lines = script.replace(/\n$/, '').split('\n');
+  if (!a) errors.push('[接入] setup/CLAUDE-snippet.md 里没找到从“设计系统：开始”到“设计系统：结束”的那一段');
+  if (!b) errors.push('[接入] setup/cloud-setup.sh 里没找到从“设计系统：开始”到“设计系统：结束”的那一段');
+  if (a && b && a[0] !== b[0]) errors.push('[接入] setup/cloud-setup.sh 里的那一段和 setup/CLAUDE-snippet.md 里的不一样：两处要一字不差');
+  const long = lines.findIndex(l => Buffer.byteLength(l) > 200);
+  if (long >= 0) errors.push(`[接入] setup/cloud-setup.sh 第 ${long + 1} 行超过 200 字节，云端环境不收：拆成两行`);
+  if (lines.length > 100) errors.push(`[接入] setup/cloud-setup.sh 有 ${lines.length} 行，超过云端环境的 100 行上限`);
+  return errors;
+}
+
 function selftest(designMd) {
   let ok = true;
   const fail = msg => { ok = false; console.log('  没过  ' + msg); };
@@ -601,6 +617,10 @@ function selftest(designMd) {
     if (name === 'a.html' && r.ignored !== 2) fail(`lint-ignore 应该挡下 2 条，实际 ${r.ignored} 条`);
   }
   console.log(`  ${ok ? '通过' : '没过'}  ${BAD.length} 个反例逐个报警，${GOOD.length} 个合格的例子没有误报`);
+  const blk = '<!-- 设计系统：开始 -->\n规定\n<!-- 设计系统：结束 -->';
+  const setupOk = checkSetup(blk, blk).length === 0 && checkSetup(blk, blk.replace('规定', '规 定')).length === 1 && checkSetup(blk, blk + '\n' + '字'.repeat(70)).length === 1 && checkSetup(blk, '没有那一段').length === 1;
+  if (!setupOk) fail('接入用的那一段：两处不一致、单行过长、整段丢失，应该各报一条');
+  else console.log('  通过  接入用的那一段：两处不一致、单行过长、整段丢失，都能发现');
   if (designMd) {
     const base = checkDesign(designMd);
     if (base.errors.length) fail('原样的 DESIGN.md 就有错误，先运行 node tools/check.mjs 看看');
@@ -672,9 +692,19 @@ async function main() {
     }
   } else console.log('没找到 DESIGN.md，令牌部分跳过（可以用 --design 指定位置）。');
 
+  if (repoMode) {
+    console.log('\n三、接入用的那一段');
+    const sp = join(here, '..', 'setup', 'CLAUDE-snippet.md'), cp = join(here, '..', 'setup', 'cloud-setup.sh');
+    const missing = [sp, cp].filter(f => !existsSync(f));
+    const errs = missing.length ? missing.map(f => `[接入] 找不到 ${relative(join(here, '..'), f)}`) : checkSetup(readFileSync(sp, 'utf8'), readFileSync(cp, 'utf8'));
+    errs.forEach(e => console.log('  错误  ' + e));
+    errors += errs.length;
+    if (!errs.length) console.log('  通过  setup/cloud-setup.sh 里的那一段和 setup/CLAUDE-snippet.md 里的一字不差，行数和每行长度都在云端环境的上限内');
+  }
+
   const files = targets.flatMap(t => { if (!existsSync(t)) { console.log(`  错误  找不到 ${t}`); errors++; return []; } return walk(resolve(t)); });
   if (files.length) {
-    console.log(`\n${repoMode ? '三' : designMd ? '二' : '一'}、界面文件（${files.length} 个）`);
+    console.log(`\n${repoMode ? '四' : designMd ? '二' : '一'}、界面文件（${files.length} 个）`);
     const results = lintFiles(files.map(f => [f, readFileSync(f, 'utf8')]), tokens);
     for (const r of results) {
       const rel = relative(process.cwd(), r.name) || r.name, lines = r.text.split('\n');
