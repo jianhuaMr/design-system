@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设计系统组件展示</title>
+<meta name="description" content="设计系统的组件展示页：把颜色、字号、圆角、阴影、动效和三十多组组件实际渲染出来，可以点、可以切换深色、减弱动效和最坏情况数据。">
+<script>
+  /* 在页面画出来之前读回上次的选择，避免先闪一下浅色再变深色 */
+  try {
+    var t = localStorage.getItem('ds-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    var m = localStorage.getItem('ds-motion'); if (m === 'reduce' || m === 'full') document.documentElement.setAttribute('data-motion', m);
+  } catch (e) {}
+</script>
+<style>

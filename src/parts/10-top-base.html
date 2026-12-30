@@ -1,0 +1,158 @@
+
+<a class="sr-only" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-inner glass">
+    <div class="brand"><b>设计系统</b><span>圆润版 1.0</span></div>
+    <button class="iconbtn iconbtn-md iconbtn-plain settings-toggle" id="settingsToggle" type="button" aria-label="显示设置" aria-expanded="false" aria-controls="settings"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></button>
+    <div class="settings" id="settings">
+      <div class="settings-row">
+        <span class="settings-label" id="lbl-theme">外观</span>
+        <div class="seg seg-sm" role="radiogroup" aria-labelledby="lbl-theme" id="segTheme" style="--n:3;--i:0">
+          <span class="seg-thumb" aria-hidden="true"></span>
+          <button class="seg-item" type="button" role="radio" aria-checked="true" data-value="auto">自动</button>
+          <button class="seg-item" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="light">浅色</button>
+          <button class="seg-item" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="dark">深色</button>
+        </div>
+      </div>
+      <label class="settings-row switch-row"><span class="switch"><input type="checkbox" role="switch" id="optMotion"><span class="switch-track"><span class="switch-thumb"></span></span></span><span>减弱动效</span></label>
+      <label class="settings-row switch-row"><span class="switch"><input type="checkbox" role="switch" id="optStress"><span class="switch-track"><span class="switch-thumb"></span></span></span><span>最坏情况数据</span></label>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<div class="layout">
+
+<nav class="toc" id="toc" aria-label="本页目录">
+  <a href="#base" aria-current="true">基础</a>
+  <a href="#actions">操作</a>
+  <a href="#inputs">输入</a>
+  <a href="#display">展示</a>
+  <a href="#nav">导航</a>
+  <a href="#overlays">浮层</a>
+  <a href="#versus">不要这样</a>
+</nav>
+
+<main id="main">
+
+<header class="intro">
+  <h1>设计系统组件展示</h1>
+  <p class="lede">这一页把 DESIGN.md 里的规定实际画了出来。每个组件都能点；右上角可以切换深色、减弱动效，或者把内容换成最坏情况，看它会不会坏。</p>
+  <ul class="intro-facts">
+    <li><b>方向</b>　浅色、柔和浮起、圆润</li>
+    <li><b>主色</b>　只有一种蓝</li>
+    <li><b>字体</b>　系统自带，不另外下载</li>
+    <li><b>更新</b>　<span class="num">2026-12-30</span></li>
+  </ul>
+</header>
+
+<!-- ============================ 基础 ============================ -->
+<section class="chapter" id="base" aria-labelledby="h-base">
+  <header class="chapter-head">
+    <h2 id="h-base">基础</h2>
+    <p>所有组件都只从这里取值。想整体换一种感觉，改这里的数，不去改单个组件。</p>
+  </header>
+
+  <div class="spec wide">
+    <div class="spec-info"><h3>颜色</h3><p>下面的色值和对比度是这一页当场读出来、算出来的，切到深色会跟着变。文字对比度不到 4.5:1 会标红。</p></div>
+    <div class="spec-demo col">
+      <div class="swatches" id="swatches"></div>
+      <div class="table-wrap">
+        <table class="pairs-table" id="pairs">
+          <thead><tr><th scope="col">搭配</th><th scope="col">用在哪</th><th scope="col">对比度</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>字体</h3><p>七级字号、三种字重。数字需要上下对齐时用等宽数字。</p></div>
+    <div class="spec-demo">
+      <div class="type-list">
+        <div class="type-row"><span><b>大标题</b><i>字号 34</i><i>行高 42</i><i>字重 600</i></span><p style="font-size:var(--t-display);line-height:var(--t-display-lh);font-weight:var(--w-bold)">把复杂的事讲清楚</p></div>
+        <div class="type-row"><span><b>页面标题</b><i>字号 28</i><i>行高 36</i><i>字重 600</i></span><p style="font-size:var(--t-title);line-height:var(--t-title-lh);font-weight:var(--w-bold)">一屏只做一件事</p></div>
+        <div class="type-row"><span><b>分节标题</b><i>字号 22</i><i>行高 30</i><i>字重 600</i></span><p style="font-size:var(--t-heading);line-height:var(--t-heading-lh);font-weight:var(--w-bold)">本周需要你处理的 3 件事</p></div>
+        <div class="type-row"><span><b>小标题</b><i>字号 17</i><i>行高 26</i><i>字重 600</i></span><p style="font-size:var(--t-subhead);line-height:var(--t-subhead-lh);font-weight:var(--w-bold)">分享项目 Share project</p></div>
+        <div class="type-row"><span><b>正文</b><i>字号 15</i><i>行高 24</i><i>字重 400</i></span><p>留白不是空着，而是让重要的东西先被看到。Design 2026 0123456789</p></div>
+        <div class="type-row"><span><b>辅助</b><i>字号 13</i><i>行高 20</i><i>字重 400 或 500</i></span><p style="font-size:var(--t-small);line-height:var(--t-small-lh);color:var(--ink-2)">次要说明、表格内容、按钮旁的提示都用这一级。</p></div>
+        <div class="type-row"><span><b>注释</b><i>字号 12</i><i>行高 16</i><i>字重 500</i></span><p style="font-size:var(--t-caption);line-height:var(--t-caption-lh);font-weight:var(--w-medium);color:var(--ink-2)">表头、时间、角标。再小就不用了。</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>间距</h3><p>全部是 4 的倍数。关系越近，间距越小。</p></div>
+    <div class="spec-demo">
+      <div class="scale" role="group" aria-label="间距刻度，单位像素">
+        <div><span>4</span><i style="width:4px"></i></div>
+        <div><span>8</span><i style="width:8px"></i></div>
+        <div><span>12</span><i style="width:12px"></i></div>
+        <div><span>16</span><i style="width:16px"></i></div>
+        <div><span>20</span><i style="width:20px"></i></div>
+        <div><span>24</span><i style="width:24px"></i></div>
+        <div><span>32</span><i style="width:32px"></i></div>
+        <div><span>40</span><i style="width:40px"></i></div>
+        <div><span>48</span><i style="width:48px"></i></div>
+        <div><span>64</span><i style="width:64px"></i></div>
+        <div><span>96</span><i style="width:96px"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>圆角</h3><p>东西越大圆角越大。套在里面的圆角 = 外圆角 − 间距，这样两条弧线才平行。</p></div>
+    <div class="spec-demo">
+      <div class="shapes">
+        <div class="shape"><i style="width:88px;height:44px;border-radius:var(--r-pill)"></i><span><b>胶囊</b>按钮、开关</span></div>
+        <div class="shape"><i style="width:44px;height:44px;border-radius:var(--r-tile)"></i><span><b>11</b>小方块</span></div>
+        <div class="shape"><i style="width:56px;height:44px;border-radius:var(--r-item)"></i><span><b>12</b>菜单项</span></div>
+        <div class="shape"><i style="width:72px;height:52px;border-radius:var(--r-field)"></i><span><b>16</b>输入框</span></div>
+        <div class="shape"><i style="width:80px;height:60px;border-radius:var(--r-menu)"></i><span><b>18</b>菜单</span></div>
+        <div class="shape"><i style="width:96px;height:68px;border-radius:var(--r-card)"></i><span><b>22</b>卡片</span></div>
+        <div class="shape"><i style="width:112px;height:76px;border-radius:var(--r-sheet)"></i><span><b>28</b>弹层</span></div>
+        <div class="shape"><div class="nest"><i></i></div><span><b>22 − 8 = 14</b>嵌套</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>层级</h3><p>只有三层。内容平铺，控件和卡片浮起，菜单和弹层悬浮。</p></div>
+    <div class="spec-demo">
+      <div class="levels">
+        <div class="level level-0"><i></i><div><b>平铺</b><span>正文、列表。没有阴影。</span></div></div>
+        <div class="level level-1"><i></i><div><b>浮起</b><span>按钮、输入框、卡片。</span></div></div>
+        <div class="level level-2"><i></i><div><b>悬浮</b><span>菜单、弹层、提示条。</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>动效</h3><p>三个弹簧加一条不回弹的曲线。点“播放”看区别；打开右上角“减弱动效”后，位移会变成瞬间到位。</p></div>
+    <div class="spec-demo">
+      <div class="springs" id="springs">
+        <div class="spring">
+          <div class="spring-info"><b>控件</b><span>响应 0.35 秒</span><span>阻尼 0.80</span><span>回弹 1.5%</span></div>
+          <button class="btn btn-fill btn-sm" type="button" data-play="control">播放</button>
+          <div class="spring-lane" data-kind="control"><span class="spring-ball"></span></div>
+        </div>
+        <div class="spring">
+          <div class="spring-info"><b>输入与图片</b><span>响应 0.45 秒</span><span>阻尼 0.86</span><span>回弹 0.5%</span></div>
+          <button class="btn btn-fill btn-sm" type="button" data-play="field">播放</button>
+          <div class="spring-lane" data-kind="field"><span class="spring-ball"></span></div>
+        </div>
+        <div class="spring">
+          <div class="spring-info"><b>形变</b><span>响应 0.42 秒</span><span>阻尼 0.76</span><span>回弹 2.5%</span></div>
+          <button class="btn btn-fill btn-sm" type="button" data-play="morph">播放</button>
+          <div class="spring-lane" data-kind="morph"><span class="spring-ball"></span></div>
+        </div>
+        <div class="spring">
+          <div class="spring-info"><b>大面板</b><span>320 毫秒</span><span>不回弹</span></div>
+          <button class="btn btn-fill btn-sm" type="button" data-play="panel">播放</button>
+          <div class="spring-lane" data-kind="panel"><span class="spring-ball"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

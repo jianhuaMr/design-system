@@ -1,0 +1,262 @@
+
+<!-- ============================ 导航 ============================ -->
+<section class="chapter" id="nav" aria-labelledby="h-nav">
+  <header class="chapter-head">
+    <h2 id="h-nav">导航</h2>
+    <p>告诉人“现在在哪、还能去哪”。当前位置用浅蓝底加蓝字，并且加粗，不只换颜色。</p>
+  </header>
+
+  <div class="spec wide">
+    <div class="spec-info"><h3>顶部导航</h3><p>带下拉的项点一下展开，Esc 收起。窄屏时链接收进右边的菜单按钮。整条导航只有一个主按钮。</p></div>
+    <div class="spec-demo col">
+      <div class="navbar" id="navbar">
+        <span class="navbar-brand">Lumen</span>
+        <div class="navbar-links">
+          <button class="navbar-link" type="button" aria-expanded="false" aria-controls="navPanel" id="navProd">产品<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          <a class="navbar-link" href="#nav" data-demo="这里会跳到价格页">价格</a>
+          <a class="navbar-link" href="#nav" data-demo="这里会跳到文档页">文档</a>
+        </div>
+        <button class="btn btn-ghost btn-md" type="button">登录</button>
+        <button class="btn btn-primary btn-md" type="button">创建账户</button>
+        <button class="iconbtn iconbtn-md iconbtn-plain navbar-menu" type="button" aria-label="菜单" aria-expanded="false" aria-controls="navPanel" id="navMenu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <div class="navpanel pop" id="navPanel">
+          <a href="#nav" data-demo="这里会跳到对应的产品页"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="navpanel-text"><b>数据看板</b><span>每天要看的几个数</span></span></a>
+          <a href="#nav" data-demo="这里会跳到对应的产品页"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></span><span class="navpanel-text"><b>自动流程</b><span>把重复的步骤交给它</span></span></a>
+          <a href="#nav" data-demo="这里会跳到对应的产品页"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="navpanel-text"><b>团队协作</b><span>评论、指派、提醒</span></span></a>
+          <a href="#nav" data-demo="这里会跳到对应的产品页"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></span><span class="navpanel-text"><b>连接其他工具</b><span>和已有的系统接起来</span></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>侧边导航</h3><p>后台和工具类页面用。一级不超过 7 项。</p></div>
+    <div class="spec-demo">
+      <nav class="card sidenav" aria-label="侧边导航示例" id="sidenav">
+        <button type="button"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>首页</span></button>
+        <button type="button"><svg class="icon" aria-hidden="true"><use href="#i-inbox"/></svg><span>收件箱</span><span class="n" data-stress="1,284">12</span></button>
+        <button type="button" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span data-stress="项目和归档的全部历史资料">项目</span></button>
+        <button type="button"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>设置</span></button>
+      </nav>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>步骤条</h3><p>多步流程里告诉人做到第几步。做完的是对勾，当前的是蓝圈。</p></div>
+    <div class="spec-demo col">
+      <ol class="steps" id="steps" aria-label="进度">
+        <li class="step" data-state="done"><span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>1</span></span>账户<span class="sr-only" data-sr></span></li>
+        <li class="step-line" aria-hidden="true"></li>
+        <li class="step" data-state="current" aria-current="step"><span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>2</span></span>资料<span class="sr-only" data-sr></span></li>
+        <li class="step-line" aria-hidden="true"></li>
+        <li class="step" data-state="todo"><span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>3</span></span>确认<span class="sr-only" data-sr></span></li>
+      </ol>
+      <div class="row">
+        <button class="btn btn-fill btn-sm" type="button" id="stepPrev">上一步</button>
+        <button class="btn btn-fill btn-sm" type="button" id="stepNext">下一步</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>玻璃标签栏</h3><p>玻璃只用在这种地方：悬浮在真实内容上面的导航。点右边的放大镜，标签栏会收成一个圆，搜索框展开。</p></div>
+    <div class="spec-demo col">
+      <span class="note-pill" style="align-self:flex-start"><b>形变</b><span>响应 0.42 秒</span><span>阻尼 0.76</span></span>
+      <div class="stage-photo w-380">
+        <span class="photo ph-coast" role="img" aria-label="照片：海岸"></span>
+        <div class="dock" id="dock" data-mode="tabs">
+          <nav class="dock-tabs glass" aria-label="标签栏示例" style="--n:4;--i:0">
+            <span class="dock-lens" aria-hidden="true"></span>
+            <button class="dock-tab" type="button" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>首页</button>
+            <button class="dock-tab" type="button"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>收藏</button>
+            <button class="dock-tab" type="button"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>行程</button>
+            <button class="dock-tab" type="button"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>提醒</button>
+            <button class="dock-back" type="button" aria-label="回到标签栏" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></button>
+          </nav>
+          <div class="dock-search glass" role="search" aria-label="搜索行程">
+            <button class="dock-search-open" type="button" aria-label="搜索" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+            <input type="search" placeholder="搜索行程" aria-label="搜索行程" tabindex="-1" autocomplete="off">
+            <button class="dock-search-close" type="button" aria-label="关闭搜索" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 浮层 ============================ -->
+<section class="chapter" id="overlays" aria-labelledby="h-overlays">
+  <header class="chapter-head">
+    <h2 id="h-overlays">浮层</h2>
+    <p>浮层从触发它的地方长出来，离场比入场快。打开后焦点进去，关闭后焦点回到原来的按钮上。</p>
+  </header>
+
+  <div class="spec">
+    <div class="spec-info"><h3>菜单</h3><p>放次要操作。危险的操作放最后、用红字，并且点了还要再确认一次。</p></div>
+    <div class="spec-demo">
+      <div class="menu-wrap">
+        <button class="btn btn-raised" type="button" id="menuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu">更多操作<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <div class="menu pop" id="menu" role="menu" aria-labelledby="menuBtn">
+          <button class="menu-item" type="button" role="menuitem" tabindex="-1" data-act="rename"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>重命名</button>
+          <button class="menu-item" type="button" role="menuitem" tabindex="-1" data-act="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>创建副本</button>
+          <button class="menu-item" type="button" role="menuitem" tabindex="-1" data-act="link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>复制链接</button>
+          <div class="menu-sep" role="separator"></div>
+          <button class="menu-item is-danger" type="button" role="menuitem" tabindex="-1" data-act="delete"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>删除…</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>对话框</h3><p>只在必须打断人的时候用。标题直接说要发生什么，按钮写动作本身，不写“确定”。</p></div>
+    <div class="spec-demo">
+      <button class="btn btn-raised" type="button" id="dialogBtn">删除项目…</button>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>底部面板</h3><p>手机上从底部升起、贴着屏幕下边；大屏上是居中的卡片。适合分享、筛选这类短任务。</p></div>
+    <div class="spec-demo">
+      <button class="btn btn-raised" type="button" id="sheetBtn"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>分享项目</button>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>命令面板</h3><p>给熟练的人用的快捷入口。直接在这里打字试试，上下键选择，回车执行。</p></div>
+    <div class="spec-demo col">
+      <div id="cmdkHome">
+        <div class="cmdk" id="cmdk">
+          <div class="cmdk-in">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="text" id="cmdkInput" role="combobox" aria-expanded="true" aria-controls="cmdkList" aria-autocomplete="list" aria-label="搜索命令" placeholder="搜索命令…" autocomplete="off" spellcheck="false">
+            <button class="kbd" type="button" id="cmdkEsc" hidden aria-label="Esc，关闭命令面板">Esc</button>
+          </div>
+          <div class="cmdk-list" id="cmdkList" role="listbox" aria-label="命令"></div>
+          <div class="cmdk-empty" id="cmdkEmpty" role="status" hidden></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn btn-fill btn-sm" type="button" id="cmdkOpen">以浮层打开</button>
+        <span class="caption">快捷键 <kbd>⌘</kbd> <kbd>K</kbd> 或 <kbd>Ctrl</kbd> <kbd>K</kbd></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>提示条</h3><p>只在屏幕上看不出结果时用（比如东西发到了别处），几秒后自己消失；能撤销的操作在这里给撤销。屏幕上已经看得出变化的，不再弹提示。</p></div>
+    <div class="spec-demo">
+      <button class="btn btn-raised" type="button" id="toastBtn">发送邀请</button>
+      <button class="btn btn-raised" type="button" id="toastUndoBtn">归档项目</button>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>工具提示</h3><p>鼠标停一下或键盘聚焦时出现。只放补充说明，触屏上看不到，所以不能放必须知道的信息。</p></div>
+    <div class="spec-demo">
+      <button class="iconbtn iconbtn-raised" type="button" aria-label="编辑" data-tip="编辑"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></button>
+      <button class="iconbtn iconbtn-raised" type="button" aria-label="复制链接" data-tip="复制链接"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button class="iconbtn iconbtn-raised" type="button" aria-label="更多信息" data-tip="这是一条比较长的提示，用来检查放不下时会不会跑出屏幕"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>外观切换</h3><p>默认跟随系统。它和右上角那个开关是同一个设置。</p></div>
+    <div class="spec-demo">
+      <div class="card pad w-380">
+        <div class="themes" role="radiogroup" aria-label="外观" id="themes">
+          <label class="theme-opt"><input type="radio" name="theme" value="auto" checked><span class="theme-face"><span class="theme-preview"><span data-theme="light"><i></i><i></i><i></i><i></i></span><span data-theme="dark"><i></i><i></i><i></i><i></i></span></span><span class="theme-name"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg>自动</span></span></label>
+          <label class="theme-opt"><input type="radio" name="theme" value="light"><span class="theme-face"><span class="theme-preview"><span data-theme="light"><i></i><i></i><i></i><i></i></span></span><span class="theme-name"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>浅色</span></span></label>
+          <label class="theme-opt"><input type="radio" name="theme" value="dark"><span class="theme-face"><span class="theme-preview"><span data-theme="dark"><i></i><i></i><i></i><i></i></span></span><span class="theme-name"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>深色</span></span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 不要这样 ============================ -->
+<section class="chapter" id="versus" aria-labelledby="h-versus">
+  <header class="chapter-head">
+    <h2 id="h-versus">不要这样</h2>
+    <p>左边是一眼就能认出来的“AI 味”，右边是这套系统的做法。完整的禁止清单在 DESIGN.md 第 10 节。</p>
+  </header>
+  <div class="spec wide">
+    <div class="versus">
+      <div class="vs">
+        <h3>颜色</h3>
+        <!-- lint-ignore-start：反面教材，故意违规 --><figure><div class="mock bad-neon" aria-hidden="true"><b>AI 驱动的未来</b><span class="mock-btn">立即体验</span></div><figcaption class="no"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span><b>不要</b>　紫粉渐变、霓虹发光、赛博朋克</span></figcaption></figure><!-- lint-ignore-end -->
+        <figure><div class="mock mock-ok" aria-hidden="true"><b>本周有 3 个任务到期</b><span style="color:var(--ink-2)">最早的一个是明天上午。</span><span class="mock-btn">查看任务</span></div><figcaption class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>要</b>　近白底、深色字、只有一处蓝</span></figcaption></figure>
+      </div>
+      <div class="vs">
+        <h3>版式</h3>
+        <!-- lint-ignore-start：反面教材，故意违规 --><figure><div class="mock bad-cards" aria-hidden="true"><div class="mock-row"><div><span>🚀</span>极速</div><div><span>✨</span>智能</div><div><span>🔒</span>安全</div></div></div><figcaption class="no"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span><b>不要</b>　三张一模一样的卡片，表情符号当图标</span></figcaption></figure><!-- lint-ignore-end -->
+        <figure><div class="mock mock-ok" aria-hidden="true"><b>导入 1,200 行只要 4 秒</b><span style="color:var(--ink-2)">其余两点是次要的，用小字跟在后面：自动去重；全程加密。</span></div><figcaption class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>要</b>　最重要的一点最大，次要的退后</span></figcaption></figure>
+      </div>
+      <div class="vs">
+        <h3>玻璃</h3>
+        <!-- lint-ignore-start：反面教材，故意违规 --><figure><div class="mock bad-glass" aria-hidden="true"><div class="mock-tile">收入　¥ 128,400</div><div class="mock-tile">订单　1,024</div><div class="mock-tile">转化　3.2%</div></div><figcaption class="no"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span><b>不要</b>　所有卡片都做成半透明玻璃</span></figcaption></figure><!-- lint-ignore-end -->
+        <figure><div class="mock ok-photo" aria-hidden="true"><span class="photo ph-peak"></span><div class="mock-dock glass"><svg class="icon"><use href="#i-home"/></svg><svg class="icon"><use href="#i-heart"/></svg><svg class="icon"><use href="#i-folder"/></svg><svg class="icon"><use href="#i-bell"/></svg></div></div><figcaption class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>要</b>　玻璃只给浮在内容上的导航</span></figcaption></figure>
+      </div>
+      <div class="vs">
+        <h3>内容</h3>
+        <!-- lint-ignore-start：反面教材，故意违规 --><figure><div class="mock mock-ok" aria-hidden="true"><b>10,000+ 团队的信赖之选</b><span style="color:var(--ink-2)">“彻底改变了我们的工作方式！”——某知名企业 CEO</span></div><figcaption class="no"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span><b>不要</b>　编出来的数字、好评和客户</span></figcaption></figure><!-- lint-ignore-end -->
+        <figure><div class="mock mock-ok" aria-hidden="true"><b>上线 3 周，27 个团队在用</b><span style="color:var(--ink-2)">没有的数据就不写；用真实的、能核对的。</span></div><figcaption class="yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>要</b>　只写真的；没有就留空或换别的内容</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="page-foot">
+  <p>这一页是单个文件，不联网、不依赖任何外部库。图标是用代码画的；带数字的示例都是编的示例数据。照片是真实照片，来自 Unsplash，摄影：Paul Jarvis、Jeffrey Kam、Go Wild、Matteo Minelli、Isaak Dury。</p>
+  <p>规定的全文见 <a href="DESIGN.md">DESIGN.md</a>，交付前的自查清单见 <a href="REVIEW.md">REVIEW.md</a>。</p>
+</footer>
+
+</main>
+</div>
+</div>
+
+<!-- ============================ 浮层本体 ============================ -->
+<dialog id="dialog" aria-labelledby="dialogTitle" aria-describedby="dialogDesc">
+  <div class="modal">
+    <h3 id="dialogTitle" data-stress="要删除“2026 年第四季度华东大区渠道复盘与明年规划（最终版）（改 3）”吗？">要删除“季度报告”吗？</h3>
+    <p id="dialogDesc">删除后 30 天内可以在回收站里恢复，之后会永久清除。</p>
+    <div class="modal-actions">
+      <button class="btn btn-fill" type="button" data-close autofocus>取消</button>
+      <button class="btn btn-danger" type="button" id="dialogConfirm">删除</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="sheet" class="is-bottom" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h3 id="sheetTitle">分享项目</h3><p class="sheet-sub">邀请同事一起编辑。</p></div>
+      <button class="iconbtn iconbtn-md iconbtn-fill" type="button" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <form class="sheet-form" id="sheetForm" novalidate>
+      <div class="field field--filled grow"><input class="field-input" id="shEmail" type="email" placeholder=" " autocomplete="off" aria-describedby="shMsg" autofocus><label class="field-label" for="shEmail">对方的邮箱</label></div>
+      <button class="btn btn-primary" type="submit" style="height:56px;border-radius:var(--r-field)">邀请</button>
+    </form>
+    <p class="field-msg" id="shMsg" role="status" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+    <ul class="people" id="people">
+      <li><i class="avatar" data-tint="1">林</i><span>林夏</span><span>所有者</span></li>
+      <li><i class="avatar" data-tint="2">周</i><span>周予安</span><span>可以编辑</span></li>
+    </ul>
+  </div>
+</dialog>
+
+<dialog id="lightbox" aria-label="看大图">
+  <div class="lightbox">
+    <div class="lightbox-img"><span class="photo" role="img" id="lbImg" aria-label=""></span></div>
+    <div class="lightbox-bar">
+      <p aria-live="polite"><b id="lbName"></b><span id="lbPos"></span></p>
+      <button class="iconbtn iconbtn-md iconbtn-plain" type="button" id="lbPrev" aria-label="上一张"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+      <button class="iconbtn iconbtn-md iconbtn-plain" type="button" id="lbNext" aria-label="下一张"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+      <button class="iconbtn iconbtn-md iconbtn-fill" type="button" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="cmdkLayer" class="cmdk-layer" aria-label="命令面板"></dialog>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div class="tip" id="tip"></div>

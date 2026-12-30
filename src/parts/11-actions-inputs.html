@@ -1,0 +1,245 @@
+
+<!-- ============================ 操作 ============================ -->
+<section class="chapter" id="actions" aria-labelledby="h-actions">
+  <header class="chapter-head">
+    <h2 id="h-actions">操作</h2>
+    <p>按下去马上有反应（缩到 97%），松手弹回。一屏只放一个蓝色主按钮，其余都退后一级。</p>
+  </header>
+
+  <div class="spec">
+    <div class="spec-info"><h3>按钮</h3><p>蓝色实心只给这一屏最重要的那件事。按钮上写要做的动作，不写“确定”“提交”，也不加箭头。点一下“发布”，看它变成转圈再变成对勾。</p></div>
+    <div class="spec-demo col">
+      <div class="row">
+        <button class="btn btn-primary btn-async" type="button" id="publishBtn" data-state="idle">
+          <span class="btn-label" data-stress="发布到所有渠道并通知全部订阅者">发布</span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <svg class="icon btn-done" aria-hidden="true"><use href="#i-check"/></svg>
+        </button>
+        <button class="btn btn-raised" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="btn-label" data-stress="新建一个名字特别长的项目并邀请所有人">新建项目</span></button>
+        <button class="btn btn-fill" type="button">取消</button>
+        <button class="btn btn-ghost" type="button">查看示例</button>
+        <button class="btn btn-danger" type="button">删除</button>
+        <span class="sr-only" role="status" id="publishStatus"></span>
+      </div>
+      <div class="row">
+        <button class="btn btn-raised btn-sm" type="button">小 32</button>
+        <button class="btn btn-raised btn-md" type="button">中 40</button>
+        <button class="btn btn-raised" type="button">大 44</button>
+        <button class="btn btn-primary" type="button" disabled>不可用</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>图标按钮与角标</h3><p>只有图标时必须带读屏用的名字。角标超过 99 写成 99+。</p></div>
+    <div class="spec-demo">
+      <button class="iconbtn iconbtn-raised" type="button" id="bellBtn" aria-label="通知，3 条未读" data-tip="点一下标为已读"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge" aria-hidden="true" id="bellBadge" data-stress="99+">3</span></button>
+      <button class="iconbtn iconbtn-raised like" type="button" id="likeBtn" aria-label="收藏" aria-pressed="false" data-tip="收藏"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+      <button class="iconbtn iconbtn-fill" type="button" aria-label="分享" data-tip="分享"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></button>
+      <span class="codechip"><code id="copySrc" data-stress="npx create-something --template with-a-very-long-name --yes">npm run build</code><button class="iconbtn iconbtn-sm iconbtn-plain" type="button" id="copyBtn" aria-label="复制命令" data-tip="复制"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></span><span class="sr-only" role="status" id="copyStatus"></span>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>步进器</h3><p>数字直接变，不加动画：这是会连续点很多下的操作。</p></div>
+    <div class="spec-demo">
+      <div class="stepper" role="group" aria-label="数量" id="stepper">
+        <button class="stepper-btn" type="button" aria-label="减少" data-step="-1"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+        <output class="stepper-val" aria-live="polite">3</output>
+        <button class="stepper-btn" type="button" aria-label="增加" data-step="1"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+      </div>
+      <span class="caption">范围 0–10，到头后对应的按钮变灰</span>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>开关</h3><p>立刻生效的设置用开关。开是绿色、圆钮在右；关是灰色、圆钮在左，不只靠颜色区分。</p></div>
+    <div class="spec-demo">
+      <label class="switch-row"><span class="switch"><input type="checkbox" role="switch" checked><span class="switch-track"><span class="switch-thumb"></span></span></span><span data-stress="有新评论、被提到或任务到期时发邮件通知我">邮件通知</span></label>
+      <label class="switch-row"><span class="switch"><input type="checkbox" role="switch"><span class="switch-track"><span class="switch-thumb"></span></span></span><span>每周摘要</span></label>
+      <label class="switch-row"><span class="switch"><input type="checkbox" role="switch" disabled><span class="switch-track"><span class="switch-thumb"></span></span></span><span>不可用</span></label>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>勾选与单选</h3><p>勾选里永远是对勾，单选里永远是圆点，并且单选一定成组出现。</p></div>
+    <div class="spec-demo">
+      <label class="check"><input type="checkbox" checked><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>记住我</span></label>
+      <label class="check"><input type="checkbox"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>订阅产品更新</span></label>
+      <div class="row" role="radiogroup" aria-label="付费周期">
+        <label class="radio"><input type="radio" name="cycle" checked><span class="radio-dot"></span><span>按月</span></label>
+        <label class="radio"><input type="radio" name="cycle"><span class="radio-dot"></span><span>按年</span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>分段控件</h3><p>在 2–4 个互斥的视图间切换。超过 4 个改用下拉菜单。可以用左右方向键。</p></div>
+    <div class="spec-demo">
+      <div class="seg" role="radiogroup" aria-label="视图" data-seg style="--n:3;--i:0">
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <button class="seg-item" type="button" role="radio" aria-checked="true"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span data-stress="列表视图">列表</span></button>
+        <button class="seg-item" type="button" role="radio" aria-checked="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-board"/></svg><span data-stress="看板视图">看板</span></button>
+        <button class="seg-item" type="button" role="radio" aria-checked="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-timeline"/></svg><span data-stress="时间线视图">时间线</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>滑块</h3><p>选一个大概的量。需要精确数字时，旁边再给一个输入框。</p></div>
+    <div class="spec-demo">
+      <label class="slider-field w-320">
+        <span class="slider-head"><span>音量</span><output id="sliderOut">67%</output></span>
+        <input class="slider" type="range" id="slider" min="0" max="100" value="67">
+      </label>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>标签</h3><p>上面一排用来筛选，选中的带对勾；下面一排可以移除。放不下就换行，不裁掉。</p></div>
+    <div class="spec-demo col">
+      <div class="chips" role="group" aria-label="按类型筛选" id="chips">
+        <button class="chip" type="button" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>设计</button>
+        <button class="chip" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>开发</button>
+        <button class="chip" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>文档</button>
+      </div>
+      <div class="chips" id="tags" role="group" aria-label="已添加的标签"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 输入 ============================ -->
+<section class="chapter" id="inputs" aria-labelledby="h-inputs">
+  <header class="chapter-head">
+    <h2 id="h-inputs">输入</h2>
+    <p>标签一直看得见，不用占位文字代替标签。出错时说清楚哪里不对、怎么改。</p>
+  </header>
+
+  <div class="spec">
+    <div class="spec-info"><h3>输入框</h3><p>在画布上是白色浮起；放进白卡片里改成灰色填充。点进去是 2 像素蓝圈。</p></div>
+    <div class="spec-demo top">
+      <div class="w-320">
+        <div class="field">
+          <input class="field-input" id="fEmail" type="email" placeholder=" " autocomplete="off" aria-describedby="fEmailMsg">
+          <label class="field-label" for="fEmail">邮箱</label>
+        </div>
+        <p class="field-msg" id="fEmailMsg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>填好后点别处，会检查格式。</span></p>
+      </div>
+      <div class="w-320">
+        <div class="field">
+          <input class="field-input" id="fName" type="text" placeholder=" " value="lumen" autocomplete="off" aria-invalid="true" aria-describedby="fNameMsg">
+          <label class="field-label" for="fName">用户名</label>
+        </div>
+        <p class="field-msg is-error" id="fNameMsg"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>这个名字已被占用，换一个试试，比如 lumen-studio。</span></p>
+      </div>
+      <div class="w-320">
+        <div class="field">
+          <input class="field-input" id="fCode" type="text" placeholder=" " value="已过期" disabled>
+          <label class="field-label" for="fCode">邀请码</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>搜索框</h3><p>有内容时右边出现清除按钮。</p></div>
+    <div class="spec-demo">
+      <div class="search w-320" role="search" aria-label="搜索成员">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="searchIn" placeholder="搜索成员" aria-label="搜索成员" autocomplete="off">
+        <button class="iconbtn iconbtn-sm iconbtn-plain" type="button" id="searchClear" aria-label="清除" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>验证码</h3><p>输完自动跳到下一格，可以整段粘贴。试试 592047（正确）和别的数字。</p></div>
+    <div class="spec-demo col">
+      <div class="otp" role="group" aria-label="6 位验证码" id="otp">
+        <input class="otp-box" type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="第 1 位">
+        <input class="otp-box" type="text" inputmode="numeric" aria-label="第 2 位">
+        <input class="otp-box" type="text" inputmode="numeric" aria-label="第 3 位">
+        <span class="otp-gap" aria-hidden="true"></span>
+        <input class="otp-box" type="text" inputmode="numeric" aria-label="第 4 位">
+        <input class="otp-box" type="text" inputmode="numeric" aria-label="第 5 位">
+        <input class="otp-box" type="text" inputmode="numeric" aria-label="第 6 位">
+      </div>
+      <p class="field-msg" id="otpMsg" role="status"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>验证码已发到你的手机。</span></p>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>上传</h3><p>可以拖进来，也可以点击选择。这里只是演示：文件不会离开你的设备。</p></div>
+    <div class="spec-demo">
+      <div class="drop w-380" id="drop">
+        <input class="sr-only" type="file" id="dropInput" multiple accept="image/*">
+        <label class="drop-zone" for="dropInput">
+          <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></span>
+          <b>把图片拖到这里，或点击选择</b>
+          <span>PNG、JPG，单个不超过 20 MB</span>
+        </label>
+        <ul class="files" id="files" aria-label="文件列表"></ul>
+        <div class="row" style="margin-top:var(--s-3)"><button class="btn btn-fill btn-sm" type="button" id="dropDemo">用示例文件演示</button><span class="caption">依次演示：成功、文件太大、类型不对</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-info"><h3>日历</h3><p>今天是蓝圈，选中是蓝底。方向键移动，翻页键换月。</p></div>
+    <div class="spec-demo col">
+      <div class="cal" id="cal" role="group" aria-label="选择日期">
+        <div class="cal-head">
+          <h4 id="calTitle" aria-live="polite"></h4>
+          <button class="iconbtn iconbtn-sm iconbtn-plain" type="button" id="calPrev" aria-label="上个月"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+          <button class="iconbtn iconbtn-sm iconbtn-plain" type="button" id="calNext" aria-label="下个月"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+        </div>
+        <table class="cal-grid">
+          <thead><tr><th scope="col" abbr="周一">一</th><th scope="col" abbr="周二">二</th><th scope="col" abbr="周三">三</th><th scope="col" abbr="周四">四</th><th scope="col" abbr="周五">五</th><th scope="col" abbr="周六">六</th><th scope="col" abbr="周日">日</th></tr></thead>
+          <tbody id="calBody"></tbody>
+        </table>
+      </div>
+      <p class="caption" id="calOut" role="status"></p>
+    </div>
+  </div>
+
+  <div class="spec">
+    <!-- lint-ignore-start：这段说明里引用了一句反例 --><div class="spec-info"><h3>表单组合</h3><p>把上面几样拼成一张登录卡。切到“注册”时多出一行，卡片高度跟着变。整张卡只有一个主按钮；标题直接写这张卡是干什么的，不写“欢迎回来”这类客套话。</p></div><!-- lint-ignore-end -->
+    <div class="spec-demo">
+      <form class="card form-card" id="signForm" novalidate>
+        <h3 id="signTitle">登录</h3>
+        <div class="seg seg-block" role="radiogroup" aria-label="登录或注册" id="segSign" style="--n:2;--i:0">
+          <span class="seg-thumb" aria-hidden="true"></span>
+          <button class="seg-item" type="button" role="radio" aria-checked="true" data-value="in">登录</button>
+          <button class="seg-item" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="up">注册</button>
+        </div>
+        <div class="reveal" id="signNameWrap"><div>
+          <div class="form-row">
+            <div class="field field--filled"><input class="field-input" id="sName" type="text" placeholder=" " autocomplete="off" aria-describedby="sNameMsg"><label class="field-label" for="sName">怎么称呼你</label></div>
+            <p class="field-msg" id="sNameMsg" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+        </div></div>
+        <div class="form-row">
+          <div class="field field--filled"><input class="field-input" id="sEmail" type="email" placeholder=" " autocomplete="off" aria-describedby="sEmailMsg"><label class="field-label" for="sEmail">邮箱</label></div>
+          <p class="field-msg" id="sEmailMsg" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+        </div>
+        <div class="form-row">
+          <div class="field field--filled field--affix">
+            <input class="field-input" id="sPass" type="password" placeholder=" " autocomplete="off" aria-describedby="sPassMsg"><label class="field-label" for="sPass">密码</label>
+            <button class="iconbtn field-affix" type="button" id="sPassToggle" aria-label="显示密码" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
+          </div>
+          <p class="field-msg" id="sPassMsg" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+        </div>
+        <div class="form-line">
+          <label class="check"><input type="checkbox" checked id="sRemember"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>记住我</span></label>
+          <a href="#inputs" id="sForgot" data-demo="这里会打开找回密码">忘记密码？</a>
+        </div>
+        <button class="btn btn-primary btn-block btn-async" type="submit" id="signSubmit" data-state="idle">
+          <span class="btn-label" id="signSubmitLabel">登录</span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <svg class="icon btn-done" aria-hidden="true"><use href="#i-check"/></svg>
+        </button>
+        <p class="caption" style="margin-top:var(--s-3);text-align:center">演示表单：不会真的提交任何内容。</p>
+      </form>
+    </div>
+  </div>
+</section>
