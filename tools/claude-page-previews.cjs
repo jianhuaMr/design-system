@@ -10,16 +10,20 @@ const path = require('path');
 const g = require('./claude-page.cjs');
 
 const PAD = 24;                    // 预览四周的留白，就是 --s-6
-const WIDE = 928;                  // 展示页在 1280 宽的窗口里，宽的那种示例有多宽
-const REF = 560;                   // 没指定宽度的预览，量高度时按这么宽来排
-const NARROW = 320;                // 没指定宽度的预览，再按这么窄排一遍，查会不会横向撑破
+const REF = 560;                   // 一般的预览按这么宽排版
+const WIDE = 680;                  // 展示页里宽的那种示例（图表、图片、表格）按这么宽排版
 const ORIGIN = 'http://ds.local';  // 本地检查时用的假网址，文件实际从硬盘上取
+
+/* 每个预览都写明宽度。这是 2026-12-30 对着页面实测出来的：
+   - 写了宽度的预览，页面就按这个宽度排版，一栏放不下时整体缩小，不会放大。高度和这里量的一致。
+   - 不写宽度的预览，页面按那一栏的宽度排版，并把行高拉到所写高度的 1.3 倍，下面会空出一截。
+   - 页面上放预览的那一栏，在 1200 宽的窗口里是 634，窗口再宽也只到 681。所以宽度不要超过 680 太多，否则字会被缩得很小。 */
 
 /* 每个组件怎么抄。没写的按默认：找到展示页里同名的那一格，原样抄下示例。
      before  抄之前先在展示页里做的动作
      remove  抄下来之后拿掉的东西：只为演示而放的按钮和说明
      take    不抄示例那一格，改抄这个元素（浮层的本体在页面末尾）
-     width   预览按多宽排版。不写就跟着卡片的宽度走；展示页里宽的那种示例自动按宽的排
+     width   预览按多宽排版。不写就按 REF；展示页里宽的那种示例按 WIDE
      script  预览里带的一小段脚本 */
 const RECIPES = {
   Slider: { script: `var s = document.getElementById('slider'), o = document.getElementById('sliderOut');\ns.addEventListener('input', function () { s.style.setProperty('--p', s.value + '%'); o.textContent = s.value + '%'; });` },
@@ -34,9 +38,8 @@ const RECIPES = {
   Stepper: { remove: ['.caption'] },
   Progress: { remove: ['#upMore'] },
   SignInForm: { remove: ['form .caption'] },
-  Pagination: { width: 420 },   // 页码多时一行放不下；展示页里是脚本把它收成“第几页”，静态预览做不到，所以固定宽度
   Table: { kind: 'table' },
-  TopNav: { before: async page => { await page.click('#navProd'); await page.waitForTimeout(700); } },
+  TopNav: { width: 760, before: async page => { await page.click('#navProd'); await page.waitForTimeout(700); } },   // 窄到 720 导航会收成手机的样子，所以比别的宽
   Steps: { remove: ['.row:has(#stepPrev)'] },
   GlassTabBar: { remove: ['.note-pill'] },
   Menu: { before: async page => { await page.click('#menuBtn'); await page.waitForTimeout(700); } },
@@ -125,7 +128,8 @@ function page(c, o) {
     ...photos.map(n => `.ph-${n} { background-image: url("${o.photoUrl(n + '.jpg')}"); }`)];
   const scripts = [o.script, o.parts.some(p => p.hasForm) ? `document.addEventListener('submit', function (e) { e.preventDefault(); });` : ''].filter(Boolean);
   const sprite = icons.length ? `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">\n${icons.map(n => `<symbol id="i-${n}" viewBox="${g.symbols[n].viewBox}">${g.symbols[n].inner}</symbol>`).join('\n')}\n</svg>\n` : '';
-  const text = `<!-- @dsCard group="${c.group}" height=200${o.width ? ' width=' + o.width : ''} subtitle="${c.zh}（静态示意）" -->
+  const width = o.width || REF;
+  const text = `<!-- @dsCard group="${c.group}" height=200 width=${width} subtitle="${c.zh}（静态示意）" -->
 <!doctype html>
 <html>
 <head><meta charset="utf-8"><title>${c.name} — preview</title>
@@ -140,7 +144,7 @@ ${scripts.length ? `<script>\n${scripts.join('\n')}\n</script>\n` : ''}</body>
 `;
   if (/<(iframe|object|embed|noscript)\b/i.test(text)) g.fail(`${c.name} 的预览里有页面不收的标签（iframe、object、embed、noscript）。`);
   if (Buffer.byteLength(text) > 256 * 1024) g.fail(`${c.name} 的预览超过了 256 KB。`);
-  return { text, width: o.width || 0 };
+  return { text, width };
 }
 
 async function run(blobs) {
@@ -172,7 +176,7 @@ async function run(blobs) {
           parts.push({ zh, sample: value === 'normal', ...await take({ take: '#tableCard', suffix: value === 'normal' ? '' : '-' + value }) });
         }
         const body = div('pv col states', parts.map(s => `<section class="pv-state">\n<p class="row"><span class="pv-label">${s.zh}</span>${s.sample ? '<span class="sample-tag">示例数据</span>' : ''}</p>\n${s.html}\n</section>`).join('\n'));
-        p = page(c, { parts, css: [CSS.pv, CSS.state], uses: ['row', 'sample-tag'], body, width: WIDE + 2 * PAD, photoUrl });
+        p = page(c, { parts, css: [CSS.pv, CSS.state], uses: ['row', 'sample-tag'], body, width: WIDE, photoUrl });
         dirty = true;
       } else if (r.kind === 'stage') {   // 对话框、底部面板：按打开后的样子，摆在一块压暗的底上
         const part = await take({ take: r.take, open: true });
@@ -203,7 +207,7 @@ async function run(blobs) {
         await show.mouse.move(0, 0); dirty = true;
       } else {
         const part = await take({ title: c.spec, remove: r.remove });
-        p = page(c, { parts: [part], body: div(['pv', ...part.layout].join(' '), part.html), width: r.width || (part.wide ? WIDE + 2 * PAD : 0), script: r.script, photoUrl });
+        p = page(c, { parts: [part], body: div(['pv', ...part.layout].join(' '), part.html), width: r.width || (part.wide ? WIDE : 0), script: r.script, photoUrl });
       }
     }
     g.write(`components/${c.name}/preview.html`, p.text);
@@ -239,7 +243,7 @@ async function run(blobs) {
   };
   for (const it of list) {
     cur = it.name;
-    await one.setViewportSize({ width: it.width || REF, height: 40 });
+    await one.setViewportSize({ width: it.width, height: 40 });
     await one.goto(`${ORIGIN}/project/${it.rel}`); await one.evaluate(() => document.fonts.ready); await one.waitForTimeout(80);
     const m = await one.evaluate(measure);
     if (m.sw > m.vw) problems.push(`${it.name}：按 ${m.vw} 宽排版时横向撑破了（内容宽 ${m.sw}）。`);
@@ -248,12 +252,6 @@ async function run(blobs) {
     if (it.height > 4000) problems.push(`${it.name}：预览高 ${it.height}，超过了页面允许的 4000。`);
     const file = path.join(g.proj, it.rel);
     fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(/height=\d+/, 'height=' + Math.min(4000, Math.max(40, it.height))));
-    if (!it.width) {
-      await one.setViewportSize({ width: NARROW, height: 40 });
-      await one.goto(`${ORIGIN}/project/${it.rel}`); await one.waitForTimeout(80);
-      const n = await one.evaluate(measure);
-      if (n.sw > n.vw) problems.push(`${it.name}：按 ${NARROW} 宽排版时横向撑破了（内容宽 ${n.sw}）。`);
-    }
   }
   /* —— 拍图：每张图放几个预览，浅色、深色各一套 —— */
   const shots = path.join(g.out, 'local', 'shots');
@@ -265,7 +263,7 @@ async function run(blobs) {
     for (let i = 0; i < sheets.length; i++) {
       cur = `第 ${i + 1} 张图（${theme}）`;
       const html = `<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:16px;background:${theme === 'dark' ? '#3a3a3c' : '#c7c7cc'};font:12px/20px sans-serif;color:${theme === 'dark' ? '#fff' : '#000'}}iframe{display:block;border:0;margin:0 0 20px}</style>` +
-        sheets[i].map(it => `<div>${it.name}　${it.zh}　${it.width ? '宽 ' + it.width : '跟随卡片（这里按 ' + REF + '）'}，高 ${it.height}</div><iframe src="/project/${it.rel}?theme=${theme}" width="${it.width || REF}" height="${it.height}"></iframe>`).join('');
+        sheets[i].map(it => `<div>${it.name}　${it.zh}　宽 ${it.width}，高 ${it.height}</div><iframe src="/project/${it.rel}?theme=${theme}" width="${it.width}" height="${it.height}"></iframe>`).join('');
       g.writeTo(g.out, 'local/sheet.html', html);
       await one.goto(`${ORIGIN}/local/sheet.html`); await one.waitForLoadState('networkidle'); await one.waitForTimeout(250);
       fs.mkdirSync(shots, { recursive: true });
