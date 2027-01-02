@@ -108,6 +108,8 @@ const EXTRA = {
   'chart-2': '图表第 2 个系列。按 1 到 6 依次取，不跳着用', 'chart-3': '图表第 3 个系列', 'chart-4': '图表第 4 个系列',
   'chart-5': '图表第 5 个系列', 'chart-6': '图表第 6 个系列。没有第 7 种', 'chart-axis': '图表的坐标轴',
   'icon-xs': '最小一档图标：角标、标签里的小叉', 'icon-sm': '小图标：小按钮、说明文字旁边', 'icon-md': '默认图标：按钮、菜单项、输入框', 'icon-lg': '大图标：图标按钮、导航',
+  'tile-sm': '类别图标块小号的边长：菜单里', 'tile-md': '类别图标块中号的边长：列表和卡片里', 'tile-lg': '类别图标块大号的边长：页面或分区的开头',
+  'r-cat': '类别图标块的圆角，按边长的比例算，三档大小看起来一样圆',
   'w-regular': '正文的字重', 'w-medium': '辅助文字、注释、菜单项的字重', 'w-bold': '标题、按钮、强调的字重。最粗只到这里',
   'ease-out': '不回弹的缓动：大面板、淡入淡出',
   'spring-panel': '大面板的曲线，不回弹',
@@ -119,7 +121,6 @@ const EXTRA = {
 };
 const useOf = (name, comment) => {
   let u = usage[name] || EXTRA[name] || comment || '';
-  if (/^cat-\d-face$/.test(name)) u = '类别图标块的底，上面放白色图标，旁边必须有名字';
   if (!u && /^tint-\d(-ink)?$/.test(name)) u = zhName[name] + '。成对使用：底色配它自己的字色，只用来区分类别或人';
   if (!u) fail(`令牌 --${name} 没有写用途：在 DESIGN.md 的表格里、令牌块的注释里，或者 tools/claude-page.cjs 的 EXTRA 里补上。`);
   if (zhName[name] && !u.startsWith(zhName[name])) u = zhName[name] + '：' + u;
@@ -154,11 +155,13 @@ const styles = typeRows.map(r => {
 if (!styles.length) fail('DESIGN.md 里没找到字体表（表头是“级别、令牌、字号、行高、字重、用在哪”）。');
 styles.push({ name: 't-input', fontSize: sharedMap['t-input'].value, sample: '输入框里的字', usage: '输入框里的字。' + sharedMap['t-input'].comment });
 
-const placed = new Set(['font', 'font-mono', 'glass-filter', 'knob', ...styles.flatMap(s => [s.name, s.name + '-lh'])]);
+// 类别图标块的底是渐变，tokens.json 装不下，写进 bundle.css
+const faces = shared.filter(d => /^cat-\d-face$/.test(d.name));
+const placed = new Set(['font', 'font-mono', 'glass-filter', 'knob', ...faces.map(d => d.name), ...styles.flatMap(s => [s.name, s.name + '-lh'])]);
 const families = {
   spacing: { note: '全部是 4 的倍数。关系越近，间距越小；组和组之间至少是组内的 2 倍。', tokens: fam(/^s-\d+$/) },
   radius: { note: '东西越大，圆角越大。套在里面的圆角等于外圆角减去两者之间的间距，最小 4。按钮永远是胶囊形。', tokens: fam(/^r-/) },
-  size: { note: '控件高度、最小可点范围和图标的四档大小。', tokens: fam(/^(h-|hit$|icon-)/) },
+  size: { note: '控件高度、最小可点范围、图标的四档大小、类别图标块的三档大小。', tokens: fam(/^(h-|hit$|icon-|tile-)/) },
   weight: { note: '字重只有这三种。不用 700 以上，不用斜体。', tokens: fam(/^w-/) },
   duration: { note: '动效的时长。只动位置、大小比例和透明度；离场比入场快。开了“减弱动效”时，位移类的时长由 bundle.css 改成瞬间到位。', tokens: fam(/^(dur-|spin$|pulse$)/) },
   easing: { note: '动效的曲线。弹簧曲线装不进这里，写在 bundle.css 里，浏览器支持时自动换上。', tokens: fam(/^(ease-|spring-)/, literal) },
@@ -239,6 +242,8 @@ const bridge = `/* 设计系统“${TITLE}”的组件样式。由仓库里的 t
   ${typeVars}
   --t-input: ${sharedMap['t-input'].value};
   --glass-filter: ${sharedMap['glass-filter'].value};
+  /* 类别图标块的底：上面放白色图标，旁边必须有名字 */
+  ${faces.map(d => `--${d.name}: ${d.value};`).join('\n  ')}
 }
 :root, [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
