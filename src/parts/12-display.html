@@ -151,6 +151,38 @@
   </div>
 
   <div class="spec wide">
+    <div class="spec-info"><h3>指标卡</h3><p>一张卡只突出一个数，一排最多 3 张，每张都是看了会去处理的数。小图只给要关注的那段上色；0、负数和超过 100% 的数照实画。</p></div>
+    <div class="spec-demo col">
+      <div class="row"><span class="sample-tag">示例数据</span></div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+  </div>
+
+  <div class="spec wide">
+    <div class="spec-info"><h3>业务卡</h3><p>固定按名称、内容、日期排，日期在最下面，同一排对齐。要拿来查的单号留着，用灰色小字。</p></div>
+    <div class="spec-demo col">
+      <div class="row"><span class="sample-tag">示例数据</span></div>
+      <div class="bizs" id="bizs">
+        <article class="card biz">
+          <div class="biz-head"><span class="cat-tile" data-cat="4"><svg class="icon" aria-hidden="true"><use href="#i-inbox"/></svg></span><h4 class="biz-name" data-stress="华东一号仓春季补货第二批入库与破损清点确认">补货入库</h4></div>
+          <p class="biz-text">第二批 240 箱到仓，抽检后上架。</p>
+          <div class="biz-foot"><span class="biz-id">RK-0107</span><time datetime="2027-01-07">1月7日</time></div>
+        </article>
+        <article class="card biz">
+          <div class="biz-head"><span class="cat-tile" data-cat="1"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><h4 class="biz-name">月度对账</h4></div>
+          <p class="biz-text">核对平台账单和收款记录，差额逐笔写明原因，再交给财务复核。</p>
+          <div class="biz-foot"><span class="biz-id">DZ-2612</span><time datetime="2027-01-09">1月9日</time></div>
+        </article>
+        <article class="card biz">
+          <div class="biz-head"><span class="cat-tile" data-cat="2"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></span><h4 class="biz-name">合同续签</h4></div>
+          <p class="biz-text">补齐盖章页。</p>
+          <div class="biz-foot"><span class="biz-id">HT-0032</span><time datetime="2027-01-12">1月12日</time></div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec wide">
     <div class="spec-info"><h3>图片</h3><p>点小图看大图，左右方向键切换，Esc 关闭。下面的轮播可以直接左右划。用的是真实照片：需要照片的地方就放真照片，不拿渐变色块或画出来的图冒充。</p></div>
     <div class="spec-demo col">
       <div class="gallery" id="gallery">

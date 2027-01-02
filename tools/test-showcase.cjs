@@ -109,7 +109,7 @@ const check = (name, ok, detail) => { results.push({ name, ok: !!ok, detail: ok 
 
   // K 上传演示
   await page.click('#dropDemo'); await page.click('#dropDemo'); await page.click('#dropDemo');
-  check('K1 三个示例文件都进了列表', await ev(() => document.querySelectorAll('#files .file').length) === 3);
+  check('K1 指标卡一排不超过 3 张，每张一个主数字', await ev(() => { const box = document.querySelector('#kpis'), c = Array.from(box.children), extra = [1, 2, 3].map(() => box.appendChild(c[0].cloneNode(true))), rows = {}; Array.from(box.children).forEach(x => { const t = Math.round(x.getBoundingClientRect().top); rows[t] = (rows[t] || 0) + 1; }); extra.forEach(x => x.remove()); return c.length > 0 && Object.values(rows).every(n => n <= 3) && c.every(x => x.querySelectorAll('.kpi-value').length === 1); }));
   check('K2 太大 / 类型不对的两个直接报错', await ev(() => Array.from(document.querySelectorAll('#files .file')).map(f => f.dataset.state).slice(1).join()) === 'error,error');
   await page.waitForTimeout(2400);
   check('K3 第一个走完进度后标为完成', await ev(() => document.querySelector('#files .file').dataset.state) === 'done', await ev(() => document.querySelector('#files .file').textContent));
@@ -185,6 +185,24 @@ const check = (name, ok, detail) => { results.push({ name, ok: !!ok, detail: ok 
   await page.click('#accb2');
   check('Q1 展开第二项时第一项收起', await attr('#accb1', 'aria-expanded') === 'false' && await attr('#accb2', 'aria-expanded') === 'true');
   check('Q2 收起的内容对读屏和键盘隐藏', await ev(() => document.querySelector('#acc1').inert === true && document.querySelector('#acc2').inert === false));
+
+  // K 指标卡和业务卡
+  check('K1 指标卡不超过 3 张，每张一个主数字', await ev(() => { const c = Array.from(document.querySelectorAll('#kpis .kpi')); return c.length > 0 && c.length <= 3 && c.every(x => x.querySelectorAll('.kpi-value').length === 1); }));
+  check('K2 点阵的蓝点数 = 主数字', await ev(() => { const c = document.querySelector('#kpis .kpi'); return c.querySelectorAll('circle.is-focus').length === Number(c.querySelector('.kpi-value').textContent); }));
+  check('K3 细柱：0 不画柱，负数画在零线下，高度和数值成比例', await ev(() => { const b = Array.from(document.querySelectorAll('#kpis [data-v]')), pos = b.filter(r => Number(r.dataset.v) > 0), neg = b.filter(r => Number(r.dataset.v) < 0), y = r => Number(r.getAttribute('y')), h = r => Number(r.getAttribute('height')), zero = y(neg[0]); return b.length === 12 && neg.length === 2 && neg.every(r => y(r) === zero) && pos.every(r => Math.abs(y(r) + h(r) - zero) < .01) && b.every(r => Math.abs(h(r) / Math.abs(Number(r.dataset.v)) - h(b[0]) / Math.abs(Number(b[0].dataset.v))) < .01); }));
+  check('K4 超过 100% 的进度条没有截断，有超出段和刻度', await ev(() => { const f = document.querySelector('#kpis .is-over'), a = document.querySelectorAll('#kpis .kpi')[2].querySelector('.is-focus'); return !!document.querySelector('#kpis .mini-mark') && Math.abs(Number(f.getAttribute('width')) / Number(a.getAttribute('width')) - .12) < .001; }));
+  check('K5 每张小图都有读屏说明', await ev(() => Array.from(document.querySelectorAll('#kpis .mini')).every(s => s.getAttribute('role') === 'img' && s.getAttribute('aria-label').length > 5)));
+  check('K6 业务卡的日期在同一条线上', await ev(() => { const t = Array.from(document.querySelectorAll('#bizs time')).map(n => Math.round(n.getBoundingClientRect().bottom)); return t.length === 3 && new Set(t).size === 1; }));
+
+  check('K7 小图的边界：空数组、全 0、全负、除不尽、点太多、0%、100.1%、负进度', await ev(() => {
+    const { miniDots, miniBars, miniProgress } = document.querySelector('#kpis').mini;
+    const n = (s, q) => s.querySelectorAll(q).length, num = s => Array.from(s.querySelectorAll('rect, circle')).every(r => Array.from(r.attributes).every(a => !/NaN|Infinity/.test(a.value)) && Number(r.getAttribute('width') || 0) >= 0);
+    const all = [miniDots([0, 0], 0, 'x'), miniBars([0, 0], 0, 'x'), miniBars([-1, -2], 0, 'x'), miniProgress(0, 'x'), miniProgress(100.1, 'x'), miniProgress(-12, 'x')];
+    return [miniDots([], 0, 'x'), miniBars([], 0, 'x')].every(x => x.textContent === '暂无数据') && all.every(num)
+      && n(all[0], 'circle') === 0 && n(all[1], '[data-v]') === 0 && n(all[2], '[data-v]') === 2 && Number(all[3].querySelector('.is-focus').getAttribute('width')) === 0 && n(all[4], '.is-over') === 1 && n(all[5], '[data-v]') === 1
+      && n(miniDots([1, -2], 0, 'x'), '[data-v]') === 2 && n(miniDots([1.2], 0, 'x'), '[data-v]') === 1 && n(miniDots([1000], 0, 'x'), '[data-v]') === 1 && n(miniDots([20, 40], 0, 'x', 10), 'circle') === 6;
+  }));
+  check('K8 侧栏当前项的数量是灰色', await ev(() => { const b = document.querySelector('#sidenav [aria-current]'), s = document.createElement('span'), p = document.createElement('i'); s.className = 'n'; s.textContent = '12'; p.style.color = 'var(--ink-on-fill)'; b.append(s, p); const ok = getComputedStyle(s).color === getComputedStyle(p).color; s.remove(); p.remove(); return ok; }));
 
   // R 图表
   const box = await page.locator('#chartSvg').boundingBox();

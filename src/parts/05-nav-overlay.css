@@ -43,7 +43,8 @@
 .sidenav button > span:first-of-type { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sidenav .n { margin-left: auto; font-size: var(--t-caption); font-weight: var(--w-regular); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .sidenav [aria-current="page"] { background: var(--accent-tint); color: var(--accent-ink); font-weight: var(--w-bold); }
-.sidenav [aria-current="page"] .icon, .sidenav [aria-current="page"] .n { color: inherit; }
+.sidenav [aria-current="page"] .icon { color: inherit; }
+.sidenav [aria-current="page"] .n { color: var(--ink-on-fill); }
 @media (hover: hover) and (pointer: fine) { .sidenav button:not([aria-current="page"]):hover { background: var(--hover); } }
 
 /* —— 步骤条 —— */

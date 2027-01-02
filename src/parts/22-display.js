@@ -185,6 +185,55 @@ accBtns.forEach(b => {
   b.addEventListener('click', () => { const open = b.getAttribute('aria-expanded') !== 'true'; accBtns.forEach(o => setAcc(o, false)); setAcc(b, open); });
 });
 
+/* ---------- 指标卡里的小图：点阵、细柱、进度条。0、负数、超过 100% 都照实画 ---------- */
+const sv = (tag, attrs) => { const n = document.createElementNS(SVG, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+function miniSvg(w, h, label) { return sv('svg', { class: 'mini', viewBox: `0 0 ${w} ${h}`, preserveAspectRatio: 'xMinYMax meet', role: 'img', 'aria-label': label }); }
+const noData = () => el('p', 'kpi-note', '暂无数据');
+function miniDots(vals, from, label, per = 1) {   // 一个点代表 per，0 就是空着。有负数、除不尽、点太多时改用细柱，不吞数
+  if (!vals.length) return noData();
+  if (vals.some(v => v < 0 || v % per || v / per > 6)) return miniBars(vals, from, label);
+  const svg = miniSvg(vals.length * 14 - 6, 48, label);
+  vals.forEach((v, i) => { for (let n = 0; n < v / per; n++) svg.appendChild(sv('circle', { cx: i * 14 + 4, cy: 45 - n * 8, r: 3, class: i >= from ? 'is-focus' : '' })); });
+  return svg;
+}
+function miniBars(vals, from, label) {   // 从零线画起，正数向上，负数向下，0 不画柱
+  if (!vals.length) return noData();
+  const svg = miniSvg(vals.length * 14 - 6, 48, label), max = Math.max(0, ...vals), min = Math.min(0, ...vals), k = 48 / ((max - min) || 1), zero = max * k;
+  vals.forEach((v, i) => { if (v) svg.appendChild(sv('rect', { x: i * 14 + 1, y: v > 0 ? zero - v * k : zero, width: 6, height: Math.abs(v) * k, 'data-v': v, class: i >= from ? 'is-focus' : '' })); });
+  svg.appendChild(sv('rect', { x: 0, y: zero - .5, width: vals.length * 14 - 6, height: 1 }));
+  return svg;
+}
+function miniProgress(pct, label) {   // 超过 100% 时整条按实际的数缩放，100% 处留刻度。负数改用细柱
+  if (pct == null) return noData();
+  if (pct < 0) return miniBars([pct], 0, label);
+  const svg = miniSvg(190, 48, label), full = Math.max(100, pct), x = v => v / full * 190;
+  svg.setAttribute('preserveAspectRatio', 'none');   // 横向铺满卡片
+  svg.appendChild(sv('rect', { x: 0, y: 28, width: 190, height: 12 }));
+  svg.appendChild(sv('rect', { x: 0, y: 28, width: x(Math.min(pct, 100)), height: 12, class: 'is-focus' }));
+  if (pct > 100) {
+    svg.appendChild(sv('rect', { x: x(100), y: 28, width: x(pct) - x(100), height: 12, class: 'is-over' }));
+    [20, 41].forEach(y => svg.appendChild(sv('rect', { x: x(100) - 1, y, width: 2, height: 7, class: 'mini-mark' })));   // 刻度在条的上下两侧，不盖住数据
+  }
+  return svg;
+}
+function renderKpis() {
+  const box = $('#kpis'), k = stress ? 1284 : 1; box.textContent = '';
+  const add = (name, value, note, svg, pill) => {
+    const card = el('article', 'card kpi'), head = el('div', 'kpi-head');
+    head.appendChild(el('h4', 'kpi-name', name));
+    if (pill) { const p = el('span', 'pill pill-danger'); p.appendChild(el('span', '', pill)); head.appendChild(p); }
+    card.appendChild(head); card.appendChild(el('p', 'kpi-value', value)); card.appendChild(el('p', 'kpi-note', note)); card.appendChild(svg); box.appendChild(card);
+  };
+  const docs = [2, 4, 3, 5, 1, 0, 2, 3, 5, 4, 6, 3, 1, 2], week = docs.slice(7).reduce((a, b) => a + b, 0);
+  add('近 7 天新增单据', fmt(week * k), `图为近 14 天，每点 ${fmt(k)} 单，蓝色是近 7 天`, miniDots(docs.map(v => v * k), 7, `近 14 天每天新增单据，近 7 天共 ${fmt(week * k)} 单，有一天是 0`, k));
+  const net = [12, 18, 0, -6, 9, 15, 21, 14, 0, -11, 8, 17, 24, 19], last = net[net.length - 1];
+  add('昨日净入账', fmt(last * k) + ' 万', '图为近 14 天，蓝色是昨日，线下是负数', miniBars(net, net.length - 1, `近 14 天每天净入账，昨日 ${fmt(last * k)} 万，其中 2 天为负，2 天为 0`));
+  const pct = 112;
+  add('12 月预算使用率', pct + '%', `预算 ${fmt(5000 * k)}，已用 ${fmt(5600 * k)}`, miniProgress(pct, `12 月预算用了 ${pct}%，超出 ${pct - 100}%`), `超出 ${pct - 100}%`);
+}
+renderKpis();
+$('#kpis').mini = { miniDots, miniBars, miniProgress };   // 给自测用：拿边界数据试画
+
 /* ---------- 图表卡：一条线、一个纵轴、可悬停、可键盘、可换成表格 ---------- */
 /* 60 天的示例数据，由固定算法生成，所以每次打开都一样。前 30 天只用来算“比前 30 天” */
 const SERIES = (() => {
@@ -192,7 +241,6 @@ const SERIES = (() => {
   return Array.from({ length: 60 }, (_, i) => Math.round(5200 + i * 38 + [260, 420, 380, 300, 120, -900, -1200][i % 7] + (rnd() - .5) * 900));
 })();
 const chartBox = $('#chart'), chartSvg = $('#chartSvg'), chartTip = $('#chartTip'), chartLive = $('#chartLive'), chartTable = $('#chartTable');
-const sv = (tag, attrs) => { const n = document.createElementNS(SVG, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
 const dayAt = i => new Date(today.getFullYear(), today.getMonth(), today.getDate() - 30 + i);   /* 最后一天是昨天 */
 const dayText = d => (d.getMonth() + 1) + '月' + d.getDate() + '日';
 let chartG = null, chartIdx = -1, chartW = 0;

@@ -181,7 +181,7 @@ let stress = false;
 optStress.addEventListener('change', () => {
   stress = optStress.checked;
   stressEls.forEach(o => { o.n.textContent = stress ? o.long : o.normal; });
-  renderTags(true); renderTable(); renderPagerDemo(); renderCount(); renderChart(); syncBell();
+  renderTags(true); renderTable(); renderPagerDemo(); renderCount(); renderKpis(); renderChart(); syncBell();
   if (stress) toast('已换成最坏情况：超长文字、超大数字');   /* 换回来时页面自己看得出来，不再提示 */
 });
 

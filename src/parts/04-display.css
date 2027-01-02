@@ -149,6 +149,28 @@
 .chart-table th { position: sticky; top: 0; background: var(--surface); font-size: var(--t-caption); font-weight: var(--w-medium); color: var(--ink-2); }
 .chart-table td:last-child, .chart-table th:last-child { text-align: right; }
 
+/* —— 指标卡与卡片里的小图 —— */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(200px, (100% - 2 * var(--s-4)) / 3), 1fr));   /* 一排最多 3 张 */ gap: var(--s-4); width: 100%; }
+.kpi { display: flex; flex-direction: column; padding: var(--s-5); }
+.kpi-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-1) var(--s-2); min-height: 24px; }
+.kpi-name { font-size: var(--t-small); line-height: var(--t-small-lh); font-weight: var(--w-medium); }
+.kpi-value { font-size: var(--t-display); line-height: var(--t-display-lh); font-weight: var(--w-bold); font-variant-numeric: tabular-nums; }
+.kpi-note { margin-bottom: var(--s-3); font-size: var(--t-caption); line-height: var(--t-caption-lh); color: var(--ink-2); }
+.mini { display: block; width: 100%; height: var(--s-12); margin-top: auto; overflow: visible; }
+.mini * { fill: var(--chart-axis); }
+.mini .is-focus { fill: var(--chart-1); }
+.mini .is-over { fill: var(--danger); }
+.mini .mini-mark { fill: var(--ink); }
+
+/* —— 业务卡：名称、内容、日期，日期落在最下面 —— */
+.bizs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--s-4); width: 100%; }
+.biz { display: flex; flex-direction: column; padding: var(--s-5); }
+.biz-head { display: flex; align-items: center; gap: var(--s-3); }
+.biz-name { min-width: 0; font-size: var(--t-body); line-height: var(--t-body-lh); font-weight: var(--w-bold); overflow-wrap: anywhere; }
+.biz-text { margin: var(--s-2) 0 var(--s-3); font-size: var(--t-small); line-height: var(--t-small-lh); color: var(--ink-2); }
+.biz-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-1) var(--s-3); margin-top: auto; padding-top: var(--s-3); border-top: 1px solid var(--line); font-size: var(--t-small); line-height: var(--t-small-lh); font-variant-numeric: tabular-nums; }
+.biz-id { font-size: var(--t-caption); color: var(--ink-2); }
+
 /* —— 图片：画廊、看大图、轮播。照片本身的地址由构建脚本写在 .ph-名字 里 —— */
 .photo { display: block; width: 100%; height: 100%; background-color: var(--fill); background-position: center; background-size: cover; background-repeat: no-repeat; }
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
